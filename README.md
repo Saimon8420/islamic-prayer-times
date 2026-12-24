@@ -18,7 +18,9 @@
 - Two madhab options for Asr calculation (Shafi/Standard and Hanafi)
 - Real-time countdown to the next prayer with `h m s` format and optional seconds toggle
 - Visual progress indicator showing time between prayers
-- Additional times: Imsak, Islamic Midnight, Last Third of Night, and Makruh times (Sunrise, Solar Noon, Sunset)
+- Night times: middle of the night and the last third, for Tahajjud
+- Times to avoid prayer: after sunrise, midday and before sunset (approximate, Sahih Muslim 831)
+- Friday card with the Jumu'ah time and the day's sunnahs, each with its source
 - Sky tracker SVG arc showing real-time sun/moon position
 
 ### Fasting Schedule
@@ -35,10 +37,10 @@
 - Distinct gradient styles: navy for Ramadan, emerald for Eid countdown, gold for Eid day
 
 ### Daily Ayah & Hadith
-- 126 curated entries — 71 Quranic ayahs and 55 authentic hadiths
+- 259 entries: 152 from the Quran and 107 hadiths, checked against the published collections by number
 - Sources include Sahih al-Bukhari, Sahih Muslim, Jami at-Tirmidhi, Sunan Ibn Majah, Musnad Ahmad
 - Arabic text with English and Bengali translations
-- Changes daily (same verse all day, cycles every ~4 months)
+- Changes daily and follows the Islamic calendar
 - Fully offline — all data bundled locally, zero API calls
 - Arabian/Mamluk styled card with distinct gradients for Quran vs Hadith
 
@@ -72,16 +74,15 @@
 - Full multilingual support (English, Bengali, Arabic)
 
 ### Dua Collection
-- 200+ authentic duas with Arabic text, transliteration, and translation
+- 114 duas with Arabic text, transliteration, translation and a source you can open
 - 16 categories including Prayer, Morning & Evening, Food & Drink, Travel, Sleep, Protection, Forgiveness, Hajj & Umrah, and more
 - Search functionality across all duas
 - Background and history for each dua
 
-### Monthly Schedule
-- Full month prayer times table
-- Full month fasting times table
-- Navigate between months
-- Today's date highlighting
+### Printable Timetable
+- Month or Ramadan on one A4 page, with suhoor end, iftar and Hijri dates
+- Print it, save it as a PDF, or share it as an image (the Android app shares the image)
+- Choose which columns to show
 
 ### Offline Location Selection
 - Choose your location from a **bundled database** — works with no internet and no GPS
@@ -90,10 +91,14 @@
 - All prayer, fasting, and Qibla calculations run locally from the selected coordinates — zero network calls
 - Dataset is generated reproducibly (`npm run gen:bd`) and integrity-checked (`npm run validate:bd` — coordinate bounds, completeness, no duplicates)
 
-### Explore — Athan Around the World
-- **Globe**: see which cities are currently calling the athan in real time; tap a city for details
-- **Compare**: add multiple cities and compare their prayer times side by side, with earliest / latest / spread highlights
-- Country flags and localized city names
+### Explore
+- **Cities**: one bar per city showing its whole day by prayer, the time there now, and any prayer's time in that city and in yours
+- **Globe**: a WebGL globe coloured by prayer time. Play one day to watch the prayers move west, or tap a city
+- **Prayer times by city**: a page for each of the 64 districts of Bangladesh and 143 cities around the world, with the next 7 days and times through the year
+
+### Addresses and Search
+- Every page has its own address (`/qibla`, `/duas/travel`, `/prayer-times/sylhet`); old `#` links still work
+- `npm run build:web` writes a ready HTML page for each address with its own title, description and share image, plus `sitemap.xml` (232 addresses)
 
 ### Notifications & Adhan
 
@@ -263,7 +268,8 @@ npm run dev
 ### Build for Production
 
 ```bash
-npm run build
+npm run build       # app only, used for Android
+npm run build:web   # app, a page per address and the sitemap, used on Vercel
 ```
 
 The built files will be in the `dist` directory.
@@ -324,8 +330,8 @@ The project includes a GitHub Actions workflow (`.github/workflows/build-apk.yml
 To trigger a release:
 
 ```bash
-git tag v1.6.0
-git push origin v1.6.0
+git tag v1.8.0
+git push origin v1.8.0
 ```
 
 The "Download APK" badge at the top points to `releases/latest/download/islamic-prayer-times.apk`, so it **always serves the most recent release** — once a new tag's build publishes, the same link delivers the new APK with no edit needed.
@@ -360,8 +366,8 @@ android/            Capacitor Android project
 4. **Fasting Times**: Navigate to the Fasting tab to see Sehri and Iftar times with countdown and White Days tracker.
 5. **Qibla Direction**: Use the Qibla tab to find the direction to Makkah. For best results, hold your device flat.
 6. **Hijri Calendar**: View the full Hijri calendar with occasion highlighting in the Hijri Calendar tab.
-7. **Duas**: Browse 200+ authentic duas across 16 categories in the Duas tab.
-8. **Monthly Schedule**: View the full month's prayer and fasting times in the Schedule tab.
+7. **Duas**: Browse 114 duas across 16 categories in the Duas tab.
+8. **Monthly times**: Print or share a timetable for the month or for Ramadan.
 9. **Settings**: Customize calculation method, madhab, theme, language, time format, Hijri adjustment, and notification/adhan preferences.
 
 ## Privacy
