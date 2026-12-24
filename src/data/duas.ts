@@ -217,7 +217,7 @@ export const duas: Dua[] = [
     reference: 'Sahih Bukhari 834, Sahih Muslim 2705',
   },
 
-  // ===== MORNING & EVENING (6) =====
+  // ===== MORNING & EVENING (5) =====
   {
     id: 7,
     category: 'morning-evening',
@@ -253,18 +253,10 @@ export const duas: Dua[] = [
   {
     id: 11,
     category: 'morning-evening',
-    arabic: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',
-    translation: 'I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace be upon him) as my Prophet.',
-    transliteration: 'Raditu billahi Rabba, wa bil-Islami dina, wa bi Muhammadin sallallahu \'alayhi wa sallama nabiyya',
-    reference: 'Abu Dawud 5072, Tirmidhi 3389',
-  },
-  {
-    id: 12,
-    category: 'morning-evening',
-    arabic: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',
-    translation: 'O Ever-Living, O Sustainer, by Your mercy I seek help. Rectify all my affairs for me, and do not leave me to myself even for the blink of an eye.',
-    transliteration: 'Ya Hayyu ya Qayyumu birahmatika astagheeth, aslih li sha\'ni kullahu, wa la takilni ila nafsi tarfata \'ayn',
-    reference: 'Mustadrak al-Hakim 1/545',
+    arabic: 'رَضِيتُ بِاللَّهِ رَبًّا وَبِالإِسْلاَمِ دِينًا وَبِمُحَمَّدٍ رَسُولاً',
+    translation: 'I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad as my Messenger.',
+    transliteration: 'Raditu billahi Rabban, wa bil-Islami dinan, wa bi Muhammadin rasulan',
+    reference: 'Abu Dawud 1529',
   },
 
   // ===== FOOD & DRINK (5) =====
@@ -274,7 +266,7 @@ export const duas: Dua[] = [
     arabic: 'بِسْمِ اللَّهِ',
     translation: 'In the name of Allah.',
     transliteration: 'Bismillah',
-    reference: 'Sahih Muslim 2017',
+    reference: 'Sahih Bukhari 5376',
   },
   {
     id: 14,
@@ -372,9 +364,9 @@ export const duas: Dua[] = [
   {
     id: 25,
     category: 'sleep',
-    arabic: 'اللَّهُمَّ بِاسْمِكَ أَحْيَا وَبِاسْمِكَ أَمُوتُ',
-    translation: 'O Allah, in Your name I live and in Your name I die.',
-    transliteration: 'Allahumma bismika ahya wa bismika amut',
+    arabic: 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا',
+    translation: 'O Allah, in Your name I die and I live.',
+    transliteration: 'Allahumma bismika amutu wa ahya',
     reference: 'Sahih Bukhari 6325',
   },
   {
@@ -394,7 +386,7 @@ export const duas: Dua[] = [
     reference: 'Sahih Bukhari 6313, Sahih Muslim 2710',
   },
 
-  // ===== PROTECTION (5) =====
+  // ===== PROTECTION (6) =====
   {
     id: 28,
     category: 'protection',
@@ -404,11 +396,19 @@ export const duas: Dua[] = [
     reference: 'Sahih Bukhari 3371',
   },
   {
+    id: 12,
+    category: 'protection',
+    arabic: 'يَا حَىُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ',
+    translation: 'O Ever-Living, O Sustainer, by Your mercy I seek help.',
+    transliteration: 'Ya Hayyu ya Qayyumu birahmatika astagheeth',
+    reference: 'Tirmidhi 3524',
+  },
+  {
     id: 29,
     category: 'protection',
-    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ',
-    translation: 'O Allah, I seek refuge in You from worry and grief, from inability and laziness, from cowardice and miserliness, and from the burden of debt and being overpowered by men.',
-    transliteration: 'Allahumma inni a\'udhu bika minal-hammi wal-hazan, wa a\'udhu bika minal-\'ajzi wal-kasal, wa a\'udhu bika minal-jubni wal-bukhl, wa a\'udhu bika min ghalabatid-dayni wa qahrir-rijal',
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ',
+    translation: 'O Allah, I seek refuge in You from worry and grief, from inability and laziness, from cowardice and miserliness, from the burden of debt and from being overpowered by men.',
+    transliteration: 'Allahumma inni a\'udhu bika minal-hammi wal-hazan, wal-\'ajzi wal-kasal, wal-jubni wal-bukhl, wa dala\'id-dayn, wa ghalabatir-rijal',
     reference: 'Sahih Bukhari 6369',
   },
   {
@@ -525,7 +525,7 @@ export const duas: Dua[] = [
     reference: 'Abu Dawud 1522',
   },
 
-  // ===== PROPHETS' DUAS (20) =====
+  // ===== PROPHETS' DUAS (22) =====
   {
     id: 43,
     category: 'prophets',
@@ -725,7 +725,7 @@ export const duas: Dua[] = [
     history: 'Allah commanded Prophet Muhammad (peace be upon him) to make this supplication. It is remarkable that out of all things the Prophet could be commanded to ask for more of, Allah chose knowledge. This is the only thing in the entire Quran that the Prophet was instructed to ask for an increase in. Scholars note that this elevates the pursuit of knowledge above all other worldly pursuits, and it is one of the shortest yet most profound duas in the Quran.',
   },
 
-  // ===== RABBANA DUAS (15) =====
+  // ===== RABBANA DUAS (20) =====
   {
     id: 65,
     category: 'rabbana',
@@ -960,9 +960,9 @@ export const duas: Dua[] = [
   {
     id: 91,
     category: 'prayer',
-    arabic: 'أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ. اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',
+    arabic: 'أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ. اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ',
     translation: 'I seek the forgiveness of Allah (three times). O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of Majesty and Honour.',
-    transliteration: 'Astaghfirullah, Astaghfirullah, Astaghfirullah. Allahumma Antas-Salam wa minkas-salam, tabarakta ya dhal-jalali wal-ikram',
+    transliteration: 'Astaghfirullah, Astaghfirullah, Astaghfirullah. Allahumma Antas-Salam wa minkas-salam, tabarakta dhal-jalali wal-ikram',
     reference: 'Sahih Muslim 591',
   },
 
@@ -1004,9 +1004,9 @@ export const duas: Dua[] = [
   {
     id: 96,
     category: 'nature',
-    arabic: 'اللَّهُمَّ صَيِّبًا نَافِعًا',
-    translation: 'O Allah, let it be a beneficial rain.',
-    transliteration: 'Allahumma sayyiban nafi\'a',
+    arabic: 'صَيِّبًا نَافِعًا',
+    translation: 'May it be a beneficial rain.',
+    transliteration: 'Sayyiban nafi\'a',
     reference: 'Sahih Bukhari 1032',
   },
   {
@@ -1023,7 +1023,7 @@ export const duas: Dua[] = [
     arabic: 'سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ',
     translation: 'Glory be to the One Whom thunder glorifies with His praise, and so do the angels out of awe of Him.',
     transliteration: 'Subhanal-ladhi yusabbihur-ra\'du bihamdihi wal-mala\'ikatu min khifatih',
-    reference: 'Al-Muwatta 2/992',
+    reference: 'Muwatta Malik 56:26',
   },
   {
     id: 99,
@@ -1042,7 +1042,7 @@ export const duas: Dua[] = [
     reference: 'Tirmidhi 3451',
   },
 
-  // ===== FAMILY (5) =====
+  // ===== FAMILY (4) =====
   {
     id: 101,
     category: 'family',
@@ -1077,16 +1077,8 @@ export const duas: Dua[] = [
     reference: 'Quran 37:100',
     history: 'This is the dua of Prophet Ibrahim (Abraham), peace be upon him, asking Allah for righteous children. Allah answered this prayer by granting him Ismail (Ishmael) and later Ishaq (Isaac), peace be upon them both, who became great Prophets and the forefathers of blessed nations.',
   },
-  {
-    id: 105,
-    category: 'family',
-    arabic: 'بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ',
-    translation: 'May Allah bless you with what He has given you. May you give thanks to the Giver, may the child reach maturity, and may you be granted its righteousness.',
-    transliteration: 'Barakallahu laka fil-mawhubi lak, wa shakarta-l-wahib, wa balagha ashuddah, wa ruziqta birrah',
-    reference: 'An-Nawawi, Al-Adhkar',
-  },
 
-  // ===== RAMADAN & FASTING (3) =====
+  // ===== RAMADAN & FASTING (2) =====
   {
     id: 106,
     category: 'ramadan-fasting',
@@ -1094,14 +1086,6 @@ export const duas: Dua[] = [
     translation: 'The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.',
     transliteration: 'Dhahaba adh-dhama\'u wabtallatil-\'uruqu wa thabatal-ajru insha\'Allah',
     reference: 'Abu Dawud 2357',
-  },
-  {
-    id: 107,
-    category: 'ramadan-fasting',
-    arabic: 'اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ',
-    translation: 'O Allah, for You I have fasted, in You I have believed, and with Your provision I break my fast.',
-    transliteration: 'Allahumma inni laka sumtu wa bika amantu wa \'ala rizqika aftartu',
-    reference: 'Abu Dawud 2358',
   },
   {
     id: 108,
