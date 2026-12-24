@@ -145,8 +145,8 @@ export const getUpcomingWhiteDays = (count: number = 3, adjustment: number = 0, 
           date.setDate(date.getDate() - adjustment);
         }
 
-        // Only include future dates
-        if (date >= today) {
+        // Today or later
+        if (date.getTime() >= new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) {
           result.push({
             gregorianDate: date,
             hijriDate: {

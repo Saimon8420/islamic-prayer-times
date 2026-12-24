@@ -4,7 +4,7 @@ import { gregorianToHijri, hijriToGregorian, HIJRI_MONTHS } from '../../services
 import { useTranslation } from '../../i18n/useTranslation';
 import { Icon } from '../icons';
 import { PageHead } from '../shared';
-import { useNow, localeFor } from '../lib';
+import { useNow, localeFor, shortDay } from '../lib';
 
 type EventKey = 'newYear' | 'ashura' | 'rajab' | 'shaban' | 'ramadan' | 'lastTen' | 'eidFitr' | 'arafah' | 'eidAdha';
 const EVENTS: { m: number; d: number; key: EventKey }[] = [
@@ -63,14 +63,14 @@ export function CalendarScreen() {
   const monthName = HIJRI_MONTHS[view.m as keyof typeof HIJRI_MONTHS];
   const gRange = `${days[0].g.toLocaleDateString(locale, { month: 'long' })} – ${days[days.length - 1].g.toLocaleDateString(locale, { month: 'long', year: 'numeric' })}`;
   const lead = days[0].g.getDay();
-  const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(locale, { weekday: 'short' }));
+  const weekdays = Array.from({ length: 7 }, (_, i) => shortDay(new Date(2023, 0, 1 + i), locale));
 
   return (
     <>
       <PageHead title={t('ui.nav.calendar')} subtitle={t('ui.calendar.subtitle', { month: monthName[lang], year: view.y, greg: gRange })}>
         {!isCurrent && <button type="button" className="fl-btn ghost" onClick={() => { setView({ y: todayH.year, m: todayH.month }); setSel(null); }}>{t('ui.calendar.thisMonth')}</button>}
       </PageHead>
-      <div className="fl-cols">
+      <div className="w3 c-top">
         <div className="fl-card fl-cal">
           <div className="fl-cal-top">
             <button type="button" className="fl-iconbtn" aria-label={t('ui.calendar.prevMonth')} onClick={() => move(-1)}><Icon name="back" className="fl-ico fl-flip" /></button>
@@ -100,7 +100,7 @@ export function CalendarScreen() {
           </div>
         </div>
 
-        <div>
+        <div className="cc1">
           <h2 className="fl-sh">{selDay} {monthName[lang]}</h2>
           <div className="fl-card">
             <div className="fl-row">
@@ -112,7 +112,7 @@ export function CalendarScreen() {
             </div>
           </div>
           <h2 className="fl-sh">{t('ui.calendar.comingUp')}</h2>
-          <div className="fl-card">
+          <div className="fl-card grow">
             {upcoming.map((e) => {
               const n = Math.round((startOfDay(e.g).getTime() - today0) / 86400000);
               return (

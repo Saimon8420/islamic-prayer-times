@@ -54,8 +54,8 @@ export function QiblaScreen() {
   return (
     <>
       <PageHead title={t('common.tabs.qibla')} subtitle={t('ui.qibla.subtitle')} />
-      <div className="fl-cols">
-        <div className="fl-card fl-compass">
+      <div className="w3 q-top">
+        <div className="fl-card fl-compass mid">
           <div
             ref={dial}
             className="fl-dial"
@@ -96,22 +96,26 @@ export function QiblaScreen() {
           </div>
         </div>
 
-        <div>
+        <div className="fl-legacy fill"><QiblaMap /></div>
+      </div>
+
+      <div className="w3 two">
+        <div className="cc1">
           <h2 className="fl-sh">{t('ui.qibla.yourQibla')}</h2>
-          <div className="fl-card">
+          <div className="fl-card grow">
             <div className="fl-row"><div className="lt"><b>{t('ui.qibla.direction')}</b><span>{t('ui.qibla.directionSub')}</span></div><span className="rv tnum">{qibla}° · {dirName(qibla)}</span></div>
             <div className="fl-row"><div className="lt"><b>{t('ui.qibla.distance')}</b><span>{t('ui.qibla.distanceSub')}</span></div><span className="rv tnum">{distance.toLocaleString()} km</span></div>
             <div className="fl-row"><div className="lt"><b>{t('ui.qibla.location')}</b><span>{location?.name}</span></div><span className="rv tnum">{location ? `${location.lat.toFixed(2)}°, ${location.lon.toFixed(2)}°` : ''}</span></div>
           </div>
+        </div>
+        <div className="cc1">
           <h2 className="fl-sh">{t('ui.qibla.accuracy')}</h2>
-          <div className="fl-card">
+          <div className="fl-card grow">
             <div className="fl-row"><div className="lt"><b>{t('ui.qibla.flat')}</b><span>{t('ui.qibla.flatSub')}</span></div></div>
             <div className="fl-row"><div className="lt"><b>{t('ui.qibla.calibrate')}</b><span>{t('ui.qibla.calibrateSub')}</span></div></div>
           </div>
         </div>
       </div>
-      <h2 className="fl-sh" style={{ marginTop: 32 }}>{t('ui.qibla.map')}</h2>
-      <div className="fl-legacy"><QiblaMap /></div>
     </>
   );
 }

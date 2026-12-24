@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useStore } from '../store/useStore';
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_NAMES } from '../services/prayerService';
 import { useTranslation } from '../i18n/useTranslation';
+import type { Rules } from '../lib/places';
 
 /** Current time, re-rendering every `ms` (seconds for countdowns, a minute otherwise). */
 export function useNow(ms = 1000): Date {
@@ -53,6 +54,22 @@ export function useFormatTime() {
   return useCallback((d: Date) => formatPrayerTime(d, use24), [use24]);
 }
 
+/** Prayer names in the current language. */
+export function usePrayerNames(): Record<PrayerKey, string> {
+  const { t } = useTranslation();
+  return useMemo(() => Object.fromEntries(PRAYER_KEYS.map((k) => [k, t(`prayer.names.${TITLE[k]}` as 'prayer.names.Fajr')])) as Record<PrayerKey, string>, [t]);
+}
+
+/** The user's calculation method and Asr rule, for working out times elsewhere. */
+export function useRules(): Rules {
+  const method = useStore((s) => s.calculationMethod);
+  const madhab = useStore((s) => s.madhab);
+  return useMemo(() => ({ method, madhab }), [method, madhab]);
+}
+
+/** One colour per part of the day, shared by the city list and the globe: Fajr, morning, Dhuhr, Asr, Maghrib, Isha. */
+export const DAY_COLOURS = ['#8a78d8', '#e6c465', '#3f9bdc', '#e39a2d', '#dc6450', '#2f3f86'];
+
 /** "1 hr 20 min" in the current language. */
 export function useDuration() {
   const { t } = useTranslation();
@@ -75,3 +92,6 @@ export const localeFor = (lang: string) => (lang === 'bn' ? 'bn-BD' : lang === '
 
 export const ToastCtx = createContext<(msg: string) => void>(() => {});
 export const useToast = () => useContext(ToastCtx);
+
+/** Short weekday. Bangla has no short form for Thursday in the browser, and the full word does not fit a narrow column. */
+export const shortDay = (d: Date, locale: string) => d.toLocaleDateString(locale, { weekday: 'short' }).replace('বৃহস্পতি', 'বৃহ');

@@ -43,6 +43,9 @@ export interface AppSettings {
 
   // Desktop page background (web only)
   backdrop: Backdrop;
+
+  // Cities listed in Explore (slugs from lib/places)
+  exploreCities: string[];
 }
 
 export type BackdropStyle = 'none' | 'girih' | 'dawn' | 'desert' | 'girihDawn';
@@ -70,6 +73,7 @@ interface AppState extends AppSettings {
   setHijriAdjustment: (adjustment: number) => void;
   setPrayerAlert: (key: PrayerAlertKey, on: boolean) => void;
   setBackdrop: (patch: Partial<Backdrop>) => void;
+  setExploreCities: (slugs: string[]) => void;
   resetSettings: () => void;
 }
 
@@ -87,6 +91,7 @@ const defaultSettings: AppSettings = {
   hijriAdjustment: 0,
   prayerAlerts: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
   backdrop: { style: 'girihDawn', strength: 'medium', tint: 'auto', sidebar: true },
+  exploreCities: ['makkah', 'istanbul', 'london', 'new-york', 'jakarta', 'tokyo', 'cairo'],
 };
 
 export const useStore = create<AppState>()(
@@ -119,6 +124,8 @@ export const useStore = create<AppState>()(
       setPrayerAlert: (key, on) => set((s) => ({ prayerAlerts: { ...defaultSettings.prayerAlerts, ...s.prayerAlerts, [key]: on } })),
 
       setBackdrop: (patch) => set((s) => ({ backdrop: { ...defaultSettings.backdrop, ...s.backdrop, ...patch } })),
+
+      setExploreCities: (exploreCities) => set({ exploreCities }),
 
       resetSettings: () => set(defaultSettings),
     }),

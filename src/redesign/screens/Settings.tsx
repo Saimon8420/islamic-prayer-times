@@ -12,7 +12,7 @@ import type { Language } from '../../i18n/types';
 import { developerProjects } from '../../data/developerProjects';
 import { Icon } from '../icons';
 import { PageHead, Switch, Segmented } from '../shared';
-import { PRAYER_KEYS, usePrayerDay } from '../lib';
+import { PRAYER_KEYS, useFormatTime, usePrayerDay, usePrayerNames } from '../lib';
 
 const BACKDROPS: [BackdropStyle, 'ui.settings.bgNone' | 'ui.settings.bgGirih' | 'ui.settings.bgDawn' | 'ui.settings.bgDesert' | 'ui.settings.bgBoth'][] = [
   ['none', 'ui.settings.bgNone'],
@@ -28,6 +28,8 @@ export function SettingsScreen() {
   const bd = s.backdrop;
   const loc = useLocation();
   const day = usePrayerDay(new Date());
+  const fmt = useFormatTime();
+  const names = usePrayerNames();
   const [playing, setPlaying] = useState<string | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
 
@@ -67,8 +69,8 @@ export function SettingsScreen() {
   return (
     <>
       <PageHead title={t('settings.title')} subtitle={t('ui.settings.subtitle')} />
-      <div className="fl-cols">
-        <div>
+      <div className="w3 s-top">
+        <div className="cc1">
           <h2 className="fl-sh">{t('settings.location')}</h2>
           <div className="fl-card">
             <div className="fl-row">
@@ -84,7 +86,7 @@ export function SettingsScreen() {
           </div>
 
           <h2 className="fl-sh">{t('ui.settings.prayerTimes')}</h2>
-          <div className="fl-card">
+          <div className="fl-card grow">
             <div className="fl-row" style={{ flexWrap: 'wrap' }}>
               <div className="lt" style={{ minWidth: 180 }}><b>{t('settings.calculationMethod')}</b><span>{t('settings.calculationMethodDesc')}</span></div>
               <div style={{ flex: '1 1 220px' }}>
@@ -107,9 +109,44 @@ export function SettingsScreen() {
               </div>
             </div>
           </div>
+        </div>
 
-          <h2 className="fl-sh">{t('ui.settings.appearance')}</h2>
+        <div className="cc1">
+          <h2 className="fl-sh">{t('ui.settings.alerts')}</h2>
           <div className="fl-card">
+            <div className="fl-row"><div className="lt"><b>{t('settings.prayerNotifications')}</b><span>{t(s.notificationsEnabled ? 'settings.prayerNotificationsDesc' : 'ui.settings.masterOff')}</span></div><Switch label={t('settings.prayerNotifications')} checked={s.notificationsEnabled} onChange={s.setNotificationsEnabled} /></div>
+            {s.notificationsEnabled && (
+              <>
+                {adhanRow(t('settings.adhanSound'), t('settings.adhanSoundDesc'), s.selectedAdhan, s.setSelectedAdhan, REGULAR_ADHAN_SOUNDS)}
+                {adhanRow(t('settings.fajrAdhanSound'), t('settings.fajrAdhanSoundDesc'), s.selectedFajrAdhan, s.setSelectedFajrAdhan, FAJR_ADHAN_SOUNDS)}
+              </>
+            )}
+          </div>
+
+          <h2 className="fl-sh">{t('ui.settings.perPrayer')}</h2>
+          <div className="fl-card grow">
+            {PRAYER_KEYS.map((k: PrayerAlertKey) => {
+              const slot = day?.slots.find((x) => x.key === k);
+              const name = slot?.name ?? names[k], at = slot?.time;
+              const on = !!s.prayerAlerts?.[k];
+              return (
+                <div key={k} className="fl-row">
+                  <div className="lt"><b>{name}</b><span>{!on || !at ? t('ui.settings.noAlert') : t(k === 'sunrise' ? 'ui.settings.reminderAt' : 'ui.settings.adhanAt', { time: fmt(at) })}</span></div>
+                  <Switch label={t('ui.today.alertLabel', { prayer: name })} checked={on} disabled={!s.notificationsEnabled} onChange={(v) => s.setPrayerAlert(k, v)} />
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ marginTop: 22, display: 'grid', gap: 12 }}>
+            <button type="button" className="fl-btn ghost" onClick={s.resetSettings}>{t('settings.resetDefaults')}</button>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-3)', lineHeight: 1.5 }}>{t('settings.infoText')}</p>
+          </div>
+        </div>
+
+        <div className="cc1 s-look">
+          <h2 className="fl-sh">{t('ui.settings.appearance')}</h2>
+          <div className="fl-card grow">
             <div className="fl-row" style={{ flexWrap: 'wrap' }}>
               <div className="lt"><b>{t('settings.theme')}</b></div>
               <Segmented label={t('settings.theme')} value={s.theme} onChange={s.setTheme} options={[{ value: 'light', label: t('settings.themeLight') }, { value: 'dark', label: t('settings.themeDark') }, { value: 'system', label: t('settings.themeSystem') }]} />
@@ -149,50 +186,18 @@ export function SettingsScreen() {
             )}
           </div>
         </div>
-
-        <div>
-          <h2 className="fl-sh">{t('ui.settings.alerts')}</h2>
-          <div className="fl-card">
-            <div className="fl-row"><div className="lt"><b>{t('settings.prayerNotifications')}</b><span>{t('settings.prayerNotificationsDesc')}</span></div><Switch label={t('settings.prayerNotifications')} checked={s.notificationsEnabled} onChange={s.setNotificationsEnabled} /></div>
-            {s.notificationsEnabled && (
-              <>
-                {adhanRow(t('settings.adhanSound'), t('settings.adhanSoundDesc'), s.selectedAdhan, s.setSelectedAdhan, REGULAR_ADHAN_SOUNDS)}
-                {adhanRow(t('settings.fajrAdhanSound'), t('settings.fajrAdhanSoundDesc'), s.selectedFajrAdhan, s.setSelectedFajrAdhan, FAJR_ADHAN_SOUNDS)}
-              </>
-            )}
-          </div>
-
-          <h2 className="fl-sh">{t('ui.settings.perPrayer')}</h2>
-          <div className="fl-card">
-            {PRAYER_KEYS.map((k: PrayerAlertKey) => {
-              const name = day?.slots.find((x) => x.key === k)?.name ?? k;
-              const on = !!s.prayerAlerts?.[k];
-              return (
-                <div key={k} className="fl-row">
-                  <div className="lt"><b>{name}</b><span>{!on || !s.notificationsEnabled ? t('ui.settings.off') : k === 'sunrise' ? t('ui.settings.reminder') : t('ui.settings.adhanOn')}</span></div>
-                  <Switch label={t('ui.today.alertLabel', { prayer: name })} checked={on} disabled={!s.notificationsEnabled} onChange={(v) => s.setPrayerAlert(k, v)} />
-                </div>
-              );
-            })}
-          </div>
-
-          <div style={{ marginTop: 22, display: 'grid', gap: 12 }}>
-            <button type="button" className="fl-btn ghost" onClick={s.resetSettings}>{t('settings.resetDefaults')}</button>
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-3)', lineHeight: 1.5 }}>{t('settings.infoText')}</p>
-          </div>
-
-          <h2 className="fl-sh">{t('footer.developer')}</h2>
-          <div className="fl-card">
-            <a className="fl-row" href="https://my-portfolio-seven-delta-60.vercel.app/" target="_blank" rel="noopener noreferrer"><div className="lt"><b>{t('footer.portfolio')}</b><span>{t('footer.developerDesc')}</span></div><Icon name="chev" className="fl-chev" /></a>
-            {developerProjects.map((p) => (
-              <a key={p.name} className="fl-row" href={p.url} target="_blank" rel="noopener noreferrer"><div className="lt"><b>{p.name}</b><span>{p.description}</span></div><Icon name="chev" className="fl-chev" /></a>
-            ))}
-          </div>
-          <p style={{ margin: '14px 4px 0', fontSize: 12.5, color: 'var(--ink-3)' }}>
-            {t('footer.attribution')} <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--emerald)', fontWeight: 700 }}>Adhan</a> · {t('footer.hijriDatesBy')} <a href="https://github.com/AliYmn/hijri-converter" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--emerald)', fontWeight: 700 }}>hijri-converter</a>
-          </p>
-        </div>
       </div>
+
+      <h2 className="fl-sh">{t('footer.developer')}</h2>
+      <div className="fl-card dv">
+        <a className="fl-row" href="https://my-portfolio-seven-delta-60.vercel.app/" target="_blank" rel="noopener noreferrer"><div className="lt"><b>{t('footer.portfolio')}</b><span>{t('footer.developerDesc')}</span></div><Icon name="chev" className="fl-chev" /></a>
+        {developerProjects.map((p) => (
+          <a key={p.name} className="fl-row" href={p.url} target="_blank" rel="noopener noreferrer"><div className="lt"><b>{p.name}</b><span>{p.description}</span></div><Icon name="chev" className="fl-chev" /></a>
+        ))}
+      </div>
+      <p style={{ margin: '14px 4px 0', fontSize: 12.5, color: 'var(--ink-3)' }}>
+        {t('footer.attribution')} <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--emerald)', fontWeight: 700 }}>Adhan</a> · {t('footer.hijriDatesBy')} <a href="https://github.com/AliYmn/hijri-converter" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--emerald)', fontWeight: 700 }}>hijri-converter</a>
+      </p>
     </>
   );
 }

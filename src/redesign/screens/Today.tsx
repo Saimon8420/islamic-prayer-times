@@ -7,7 +7,10 @@ import { gregorianToHijri, getDaysUntilRamadan, getDaysUntilEidFitr, getDaysUnti
 import { calculateQibla, calculateDistanceToMakkah } from '../../services/prayerService';
 import { selectContextualVerse } from '../../services/verseSelectionService';
 import { useTranslation } from '../../i18n/useTranslation';
+import { PATH } from '../../lib/routes';
 import { Icon } from '../icons';
+import { Link } from '../Link';
+import { Source } from '../shared';
 import { useNow, usePrayerDay, useFormatTime, useDuration, useToast, localeFor, type PrayerSlot } from '../lib';
 
 const SKY: Record<string, [string, string, string]> = {
@@ -55,7 +58,10 @@ function MiniCompass({ deg }: { deg: number }) {
   );
 }
 
-export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: () => void; onNavigate: (r: 'fasting' | 'qibla' | 'calendar') => void }) {
+/** "4:55 – 5:10 PM": AM/PM is written once when both ends share it. */
+const range = (a: string, b: string) => `${a.slice(-3) === b.slice(-3) ? a.replace(/ [AP]M$/, '') : a} – ${b}`;
+
+export function TodayScreen() {
   const { t, language } = useTranslation();
   const now = useNow(1000);
   const [offset, setOffset] = useState(0);
@@ -64,6 +70,7 @@ export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: ()
   const today = usePrayerDay(now);
   const shown = usePrayerDay(viewDate);
   const tomorrow = usePrayerDay(new Date(now.getTime() + 86400000));
+  const yesterday = usePrayerDay(new Date(now.getTime() - 86400000));
   const fmt = useFormatTime();
   const dur = useDuration();
   const toast = useToast();
@@ -76,7 +83,7 @@ export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: ()
   const log = useTracker((s) => s.log);
   const togglePrayed = useTracker((s) => s.togglePrayed);
 
-  if (!today || !shown || !tomorrow) return null;
+  if (!today || !shown || !tomorrow || !yesterday) return null;
   const locale = localeFor(language);
   const isToday = offset === 0, isFuture = offset > 0;
   const slots = today.slots, t0 = now.getTime();
@@ -84,8 +91,10 @@ export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: ()
   // current prayer = the last one that has started; before Fajr it is still last night's Isha
   let ci = -1;
   slots.forEach((s, i) => { if (t0 >= s.time.getTime()) ci = i; });
-  const cur = ci === -1 ? slots[5] : slots[ci];
-  const next = ci === -1 ? slots[0] : ci === 5 ? tomorrow.slots[0] : slots[ci + 1];
+  // (far north in summer, Isha itself can start after midnight)
+  const lateIsha = ci === -1 && t0 < yesterday.slots[5].time.getTime();
+  const cur = lateIsha ? slots[4] : ci === -1 ? slots[5] : slots[ci];
+  const next = lateIsha ? yesterday.slots[5] : ci === -1 ? slots[0] : ci === 5 ? tomorrow.slots[0] : slots[ci + 1];
 
   const key = dayKey(viewDate);
   const marks = log[key] ?? {};
@@ -134,16 +143,27 @@ export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: ()
     { n: getDaysUntilEidAdha(hijriAdj, today.times.maghrib), key: 'ui.today.eidAdhaIn' as const },
   ].filter((o) => o.n != null && o.n > 0).sort((a, b) => (a.n ?? 0) - (b.n ?? 0));
   const inRamadan = isRamadan(hijriAdj, today.times.maghrib);
-  const occ = occasions[0];
+  // the countdown earns its place only when the day is near
+  const occ = occasions[0] && (occasions[0].n ?? 99) <= 30 ? occasions[0] : undefined;
+
+  // before Fajr the night in question is the one that began yesterday evening
+  const night = t0 < today.times.fajr.getTime() ? yesterday.times : today.times;
+  const after = (d: Date, min: number) => new Date(d.getTime() + min * 60000);
+  const avoid = [
+    { key: 'rise', from: today.times.sunrise, to: after(today.times.sunrise, 15) },
+    { key: 'noon', from: after(today.times.dhuhr, -5), to: today.times.dhuhr },
+    { key: 'set', from: after(today.times.maghrib, -15), to: today.times.maghrib },
+  ] as const;
+  const friday = now.getDay() === 5 && t0 < today.times.maghrib.getTime();
 
   return (
     <div className="fl-today2">
       <section className="t-hero2" style={skyStyle(now, slots)}>
         <div className="sun" aria-hidden="true" />
         <div className="t-hero-info">
-          <button type="button" className="fl-locbtn" onClick={onOpenSettings} aria-label={`${locationName}. ${t('ui.today.changeLocation')}`}>
+          <Link to={PATH.settings} className="fl-locbtn" aria-label={`${locationName}. ${t('ui.today.changeLocation')}`}>
             <Icon name="pin" />{locationName}
-          </button>
+          </Link>
           <span className="t-now-pill"><i />{t('ui.today.nowLabel')}</span>
           <div className="fl-now">
             {cur.name}
@@ -186,7 +206,16 @@ export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: ()
 
       <div className="fl-legacy t-occasion"><IslamicOccasionBanner /></div>
 
-      <div className="t-grid">
+      {friday && (
+        <section className="fl-card fri" aria-label={t('ui.now.friday')}>
+          <div className="fh"><span className="t-ic gold"><Icon name="today" /></span><div><b className="big tnum"><span className="ltr">{fmt(today.times.dhuhr)}</span></b><p>{t('ui.now.jumuah')}</p></div></div>
+          <div className="fi"><a className="act" href="https://al-quran-dev.vercel.app/surah/18" target="_blank" rel="noopener noreferrer">{t('ui.now.kahf')}</a><small>{t('ui.now.opens')}</small></div>
+          <div className="fi"><b>{t('ui.now.bath')}</b><Source of="Sahih al-Bukhari 877" /></div>
+          <div className="fi"><b>{t('ui.now.hour')}</b><Source of="Sahih al-Bukhari 935" /></div>
+        </section>
+      )}
+
+      <div className="g3">
         <section className="fl-card t-list2" aria-label={t('ui.today.todayTimes')}>
           <div className="t-day">
             <button type="button" className="fl-iconbtn" aria-label={t('ui.today.prevDay')} onClick={() => setOffset((o) => o - 1)}><Icon name="back" className="fl-ico fl-flip" /></button>
@@ -229,38 +258,60 @@ export function TodayScreen({ onOpenSettings, onNavigate }: { onOpenSettings: ()
           </div>
         </section>
 
-        <aside className="t-side">
-          <button type="button" className="fl-card t-tile" onClick={() => onNavigate('fasting')}>
+        <div className="col">
+          <Link to={PATH.fasting} className="fl-card t-tile">
             <div className="t-tile-head"><span className="t-ic gold"><Icon name="fasting" /></span><b>{t('ui.today.fastingToday')}</b><Icon name="chev" className="fl-chev fl-flip" /></div>
             <div className="t-fast-times">
-              <div><span>{t('ui.fasting.suhoorEnds')}</span><b className="tnum">{fmt(today.times.imsak)}</b></div>
-              <div><span>{t('ui.fasting.iftar')}</span><b className="tnum">{fmt(today.times.maghrib)}</b></div>
+              <div><span>{t('ui.fasting.suhoorEnds')}</span><b className="tnum"><span className="ltr">{fmt(today.times.imsak)}</span></b></div>
+              <div><span>{t('ui.fasting.iftar')}</span><b className="tnum"><span className="ltr">{fmt(today.times.maghrib)}</span></b></div>
             </div>
             <div className="t-bar"><i style={{ width: `${fastPct * 100}%` }} /></div>
             <p>{fastLine}</p>
-          </button>
+          </Link>
 
-          <button type="button" className="fl-card t-tile t-qibla" onClick={() => onNavigate('qibla')}>
+          <section className="fl-card xt">
+            <div className="t-tile-head"><span className="t-ic"><Icon name="moon" /></span><b>{t('ui.now.tonight')}</b></div>
+            <div className="xr"><div><b>{t('ui.now.middle')}</b><small>{t('ui.now.middleSub')}</small></div><span className="tm tnum ltr">{fmt(night.midnight)}</span></div>
+            <div className="xr"><div><b>{t('ui.now.lastThird')}</b><small>{t('ui.now.untilFajr')} <Source of="Sahih al-Bukhari 1145" /></small></div><span className="tm tnum ltr">{fmt(night.lastThird)}</span></div>
+          </section>
+
+          <Link to={PATH.qibla} className="fl-card t-tile t-qibla">
             <MiniCompass deg={qibla} />
             <div className="lt"><b>{t('ui.today.qiblaCard')} · {qibla}°</b><span>{t('ui.today.qiblaFrom', { deg: qibla, km: km.toLocaleString() })}</span></div>
             <Icon name="chev" className="fl-chev fl-flip" />
-          </button>
+          </Link>
+
+          {(inRamadan || occ) && (
+            <Link to={PATH.calendar} className="fl-card t-tile t-occ">
+              <span className="t-ic"><Icon name="calendar" /></span>
+              <div className="lt"><b>{inRamadan || !occ ? t('ui.today.ramadanNow') : t(occ.key, { n: occ.n ?? 0 })}</b><span>{t('ui.today.calendarLink')}</span></div>
+              <Icon name="chev" className="fl-chev fl-flip" />
+            </Link>
+          )}
+        </div>
+
+        <div className="col">
+          <section className="fl-card xt">
+            <div className="t-tile-head"><span className="t-ic gold"><Icon name="clock" /></span><b>{t('ui.now.avoid')}</b></div>
+            {avoid.map((a) => {
+              const on = t0 >= a.from.getTime() && t0 < a.to.getTime();
+              return (
+                <div key={a.key} className={`xr ${on ? 'on' : ''}`}>
+                  <div><b>{t(`ui.now.${a.key}`)}{on && <> <span className="fl-pill gold">{t('ui.today.now')}</span></>}</b><small>{t(`ui.now.${a.key}Sub`)}</small></div>
+                  <span className="tm tnum ltr">{range(fmt(a.from), fmt(a.to))}</span>
+                </div>
+              );
+            })}
+            <p className="xnote">{t('ui.now.approx')} <Source of="Sahih Muslim 831" /></p>
+          </section>
 
           <article className="t-verse">
             <span className="t-verse-k">{verse.type === 'ayah' ? t('ui.today.verse') : t('ui.today.hadith')}</span>
             <p className="ar" lang="ar">{verse.arabic}</p>
             <p className="tr">{language === 'bn' ? verse.translationBn : verse.translation}</p>
-            <small>{verse.reference}</small>
+            <small><Source of={verse.reference} /></small>
           </article>
-
-          {(inRamadan || occ) && (
-            <button type="button" className="fl-card t-tile t-occ" onClick={() => onNavigate('calendar')}>
-              <span className="t-ic"><Icon name="calendar" /></span>
-              <div className="lt"><b>{inRamadan ? t('ui.today.ramadanNow') : t(occ.key, { n: occ.n ?? 0 })}</b><span>{t('ui.today.calendarLink')}</span></div>
-              <Icon name="chev" className="fl-chev fl-flip" />
-            </button>
-          )}
-        </aside>
+        </div>
       </div>
       <ShareCardDialog open={shareOpen} onOpenChange={setShareOpen} />
     </div>

@@ -26,9 +26,9 @@ export const LocationPrompt = () => {
             <div className="heritage-rule" />
           </div>
 
-          <h3 className="font-display text-xl font-semibold text-foreground">
+          <h2 className="font-display text-xl font-semibold text-foreground">
             {t('location.setYourLocation')}
-          </h3>
+          </h2>
           <p className="mt-1.5 text-sm text-muted-foreground">{t('location.locationNeeded')}</p>
 
           {error && (

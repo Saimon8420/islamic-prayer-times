@@ -3,7 +3,9 @@ import { duas, categories, type DuaCategory } from '../../data/duas';
 import { useTracker } from '../../store/useTracker';
 import { useTranslation } from '../../i18n/useTranslation';
 import { Icon } from '../icons';
-import { PageHead } from '../shared';
+import { duaPath } from '../../lib/routes';
+import { Link } from '../Link';
+import { PageHead, Source } from '../shared';
 import { useToast } from '../lib';
 
 const DHIKR = [
@@ -13,13 +15,15 @@ const DHIKR = [
 ] as const;
 const PAGE = 12;
 
-export function DuasScreen() {
+export function DuasScreen({ category }: { category?: DuaCategory }) {
   const { t, language } = useTranslation();
   const toast = useToast();
   const saved = useTracker((s) => s.savedDuas);
   const toggleSaved = useTracker((s) => s.toggleSavedDua);
-  const [cat, setCat] = useState<'all' | 'saved' | DuaCategory>('all');
-  const [shown, setShown] = useState(PAGE);
+  const [onlySaved, setOnlySaved] = useState(false);
+  const cat = category ?? (onlySaved ? 'saved' : 'all');
+  const [more, setMore] = useState({ cat: cat as string, n: PAGE });
+  const shown = more.cat === cat ? more.n : PAGE;
   const [count, setCount] = useState(0);
   const [set, setSet] = useState(0);
 
@@ -47,7 +51,7 @@ export function DuasScreen() {
 
   return (
     <>
-      <PageHead title={t('ui.duas.title')} subtitle={t('ui.duas.subtitle')} />
+      <PageHead title={category ? catLabel(category) : t('ui.duas.title')} subtitle={t('ui.duas.subtitle')} />
       <div className="fl-card fl-tasbih">
         <button type="button" className="fl-tbtn" onClick={tap} aria-label={t('ui.duas.count', { name: t(`ui.duas.${dh.key}`), n: count })}>
           <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -63,13 +67,13 @@ export function DuasScreen() {
         </div>
       </div>
 
-      <div className="fl-chips" role="group" aria-label={t('ui.duas.title')}>
-        <button type="button" className="fl-chip" aria-pressed={cat === 'all'} onClick={() => { setCat('all'); setShown(PAGE); }}>{t('ui.duas.all')}</button>
-        <button type="button" className="fl-chip" aria-pressed={cat === 'saved'} onClick={() => { setCat('saved'); setShown(PAGE); }}>{t('ui.duas.saved')}{saved.length ? ` · ${saved.length}` : ''}</button>
+      <nav className="fl-chips" aria-label={t('ui.duas.title')}>
+        <Link to={duaPath()} keepScroll className="fl-chip" aria-current={cat === 'all' ? 'page' : undefined} onClick={() => setOnlySaved(false)}>{t('ui.duas.all')}</Link>
+        <Link to={duaPath()} keepScroll className="fl-chip" aria-current={cat === 'saved' ? 'page' : undefined} onClick={() => setOnlySaved(true)}>{t('ui.duas.saved')}{saved.length ? ` · ${saved.length}` : ''}</Link>
         {categories.map((c) => (
-          <button key={c.id} type="button" className="fl-chip" aria-pressed={cat === c.id} onClick={() => { setCat(c.id); setShown(PAGE); }}>{catLabel(c.id)}</button>
+          <Link key={c.id} to={duaPath(c.id)} keepScroll className="fl-chip" aria-current={cat === c.id ? 'page' : undefined}>{catLabel(c.id)}</Link>
         ))}
-      </div>
+      </nav>
 
       <div className="fl-duas">
         {list.length === 0 && <div className="fl-soft fl-empty">{t('ui.duas.noSaved')}</div>}
@@ -87,14 +91,14 @@ export function DuasScreen() {
               </div>
               <div className="ar" lang="ar">{d.arabic}</div>
               <p>{d.translation}</p>
-              <small>{d.reference}</small>
+              <small><Source of={d.reference} /></small>
             </article>
           );
         })}
       </div>
       {list.length > shown && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>
-          <button type="button" className="fl-btn ghost" onClick={() => setShown((n) => n + PAGE)}>{t('ui.duas.showMore')}</button>
+          <button type="button" className="fl-btn ghost" onClick={() => setMore({ cat, n: shown + PAGE })}>{t('ui.duas.showMore')}</button>
         </div>
       )}
     </>

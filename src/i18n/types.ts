@@ -437,23 +437,6 @@ export interface TranslationKeys {
   };
 
   // Explore
-  explore: {
-    comparison: {
-      title: string;
-      addCity: string;
-      removeCity: string;
-      earliest: string;
-      latest: string;
-      spread: string;
-    };
-    globe: {
-      title: string;
-      citiesNow: string;
-      tapCity: string;
-    };
-    tabComparison: string;
-    tabGlobe: string;
-  };
 
   // Errors
   errors: {
@@ -655,12 +638,140 @@ export interface TranslationKeys {
       bgEmerald: string;
       bgGold: string;
       bgSidebar: string;
+      adhanAt: string;
+      reminderAt: string;
+      noAlert: string;
+      masterOff: string;
     };
     more: {
       calendarSub: string;
       scheduleSub: string;
       exploreSub: string;
       settingsSub: string;
+    };
+    now: {
+      tonight: string;
+      middle: string;
+      middleSub: string;
+      lastThird: string;
+      untilFajr: string;
+      avoid: string;
+      rise: string;
+      riseSub: string;
+      noon: string;
+      noonSub: string;
+      set: string;
+      setSub: string;
+      approx: string;
+      jumuah: string;
+      kahf: string;
+      opens: string;
+      bath: string;
+      hour: string;
+      friday: string;
+    };
+    cities: {
+      sub: string;
+      cities: string;
+      globe: string;
+      say: string;
+      sayPrayer: string;
+      sep: string;
+      showTime: string;
+      city: string;
+      there: string;
+      now: string;
+      prayerThere: string;
+      yours: string;
+      today: string;
+      yesterday: string;
+      tomorrow: string;
+      nextIn: string;
+      forYou: string;
+      morning: string;
+      midnight: string;
+      midday: string;
+      thereNow: string;
+      fullDay: string;
+      add: string;
+      choose: string;
+      chooseSub: string;
+      search: string;
+      none: string;
+      done: string;
+      pages: string;
+    };
+    globe: {
+      sub: string;
+      morning: string;
+      play: string;
+      stop: string;
+      back: string;
+      nowAt: string;
+      yourTime: string;
+      inTime: string;
+      slider: string;
+      next: string;
+      there: string;
+      prayerIn: string;
+      line: string;
+      nowShort: string;
+      noGl: string;
+      label: string;
+    };
+    table: {
+      sub: string;
+      month: string;
+      ramadan: string;
+      print: string;
+      image: string;
+      preparing: string;
+      saved: string;
+      failed: string;
+      prev: string;
+      next: string;
+      show: string;
+      hijriDate: string;
+      suhoorEnd: string;
+      sunrise: string;
+      date: string;
+      day: string;
+      fast: string;
+      hijri: string;
+      suhoor: string;
+      iftar: string;
+      brand: string;
+      range: string;
+      friday: string;
+      noteMonth: string;
+      noteRamadan: string;
+      standard: string;
+      hanafi: string;
+    };
+    place: {
+      crumb: string;
+      title: string;
+      sub: string;
+      use: string;
+      used: string;
+      compare: string;
+      week: string;
+      q1: string;
+      a1: string;
+      q2: string;
+      a2: string;
+      q3: string;
+      a3: string;
+      q4: string;
+      a4: string;
+      near: string;
+      year: string;
+      listSub: string;
+      bd: string;
+      world: string;
+      missing: string;
+      missingSub: string;
+      home: string;
     };
   };
 }

@@ -19,10 +19,13 @@ function getNestedValue(obj: unknown, path: string): string | undefined {
   return typeof current === 'string' ? current : undefined;
 }
 
+/** A clock time stays left to right inside a right-to-left sentence, otherwise "5:07 AM" reads "AM 5:07". */
+const keepClock = (value: string) => (/^\d{1,2}:\d{2}/.test(value) ? `\u2066${value}\u2069` : value);
+
 function interpolate(template: string, params?: Record<string, string | number>): string {
   if (!params) return template;
   return template.replace(/\{(\w+)\}/g, (_, key) =>
-    params[key] !== undefined ? String(params[key]) : `{${key}}`
+    params[key] !== undefined ? keepClock(String(params[key])) : `{${key}}`
   );
 }
 

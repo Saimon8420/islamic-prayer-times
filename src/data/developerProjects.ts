@@ -2,8 +2,13 @@
 export const developerProjects = [
   {
     name: 'Al Quran',
-    url: 'https://al-quran-client-site-e1g4.vercel.app/',
+    url: 'https://al-quran-dev.vercel.app',
     description: 'Complete Quran with translations',
+  },
+  {
+    name: 'Stories of the Prophets',
+    url: 'https://islamic-prophets-stories.vercel.app',
+    description: 'The 25 prophets, with a source for every line',
   },
   {
     name: 'Hadith Explorer',

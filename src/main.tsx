@@ -15,6 +15,13 @@ import './index.css';
 import './redesign.css';
 import App from './App';
 
+// After an update the old page may ask for files that are gone: reload once to pick up the new version.
+window.addEventListener('vite:preloadError', () => {
+  if (Date.now() - Number(sessionStorage.getItem('falah-reload') ?? 0) < 60000) return;
+  sessionStorage.setItem('falah-reload', String(Date.now()));
+  window.location.reload();
+});
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

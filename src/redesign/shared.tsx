@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './icons';
 import { ToastCtx } from './lib';
+import { sourceUrl } from '../lib/sources';
 
 /* ───────── toast ───────── */
 
@@ -52,4 +53,10 @@ export function PageHead({ title, subtitle, children }: { title: string; subtitl
       {children}
     </div>
   );
+}
+
+/** A hadith or Quran reference the reader can open and check. */
+export function Source({ of }: { of: string }) {
+  const url = sourceUrl(of);
+  return url ? <a className="ref" href={url} target="_blank" rel="noopener noreferrer">{of}</a> : <>{of}</>;
 }
