@@ -14,9 +14,11 @@ export default defineConfig(({ command }) => ({
       includeAssets: ["favicon.svg"],
       workbox: {
         // Precache JS, CSS, HTML, fonts
-        globPatterns: ["**/*.{js,css,html,woff,woff2}"],
+        globPatterns: ["**/*.{js,css,html,woff,woff2}", "assets/*.txt"],
         // Don't precache adhan audio (11MB) — cache on first play instead
         globIgnores: ["**/audio/**"],
+        // real files such as sitemap.xml must not open the app
+        navigateFallbackDenylist: [/\.[a-z0-9]+$/i],
         runtimeCaching: [
           {
             // Cache adhan audio files on first play

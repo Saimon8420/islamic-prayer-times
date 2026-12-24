@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falah-dev.vercel.app/sitemap.xml
