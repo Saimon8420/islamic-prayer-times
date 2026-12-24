@@ -34,6 +34,15 @@ for (const [i, r] of data.entries()) {
   seen.add(key);
 }
 
+// Two places sharing exact coordinates means one was given the other's position.
+const byPos = new Map();
+for (const r of data) {
+  const pos = `${r.lat},${r.lon}`;
+  const other = byPos.get(pos);
+  if (other && other.name === r.name) errors.push(`${r.name} (${r.district}) has the same position as ${other.name} (${other.district})`);
+  byPos.set(pos, r);
+}
+
 if (errors.length) {
   console.error(`VALIDATION FAILED (${errors.length}):\n` + errors.slice(0, 60).join('\n'));
   process.exit(1);

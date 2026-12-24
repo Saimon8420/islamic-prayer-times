@@ -20,6 +20,18 @@ const round = (n) => Math.round(n * 1e6) / 1e6;
 // (lat==lon typos or 0,0). Keyed by upazila English name. Values are
 // approximate town-centre coordinates — well within the upazila, which is
 // all prayer-time accuracy requires.
+// The source gives these the coordinates of a same-named place in another district.
+// Correct positions from OpenStreetMap.
+const SAME_NAME_FIXES = {
+  'Kachua|Bagerhat': [22.64994,89.88023],
+  'Nawabganj|Dinajpur': [25.42183,89.07998],
+  'Gopalganj Sadar|Gopalganj': [23.03761,89.86051],
+  'Phulbari|Kurigram': [25.95675,89.56336],
+  'Sreepur|Magura': [23.59781,89.40955],
+  'Kaliganj|Satkhira': [22.45793,89.0287],
+  'Kaukhali|Rangamati': [22.62742,92.03613],
+};
+
 const OVERRIDES = {
   Baraigram: { lat: 24.2667, lon: 89.1333 }, // Natore
   Shanthiganj: { lat: 24.9167, lon: 91.3833 }, // Sunamganj
@@ -63,6 +75,8 @@ for (const u of upazilas) {
     lat = OVERRIDES[name].lat;
     lon = OVERRIDES[name].lon;
   }
+  const moved = SAME_NAME_FIXES[`${name}|${d.name}`];
+  if (moved) [lat, lon] = moved;
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) { skipped.push(`non-numeric coords "${name}"`); continue; }
   if (!inBounds(lat, lon)) { skipped.push(`out-of-bounds "${name}" (${lat}, ${lon})`); continue; }
   const key = `${name}|${d.name}`;
