@@ -21,6 +21,7 @@ import {
   getShareBackground,
   type ShareBackgroundId,
 } from '../../data/shareBackgrounds';
+import { saveImage, shareImage } from '../../lib/shareFile';
 import { useStore } from '../../store/useStore';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useHijriDate } from '../../hooks/useHijriDate';
@@ -207,54 +208,25 @@ export const ShareCardDialog = ({ open, onOpenChange }: ShareCardDialogProps) =>
     try {
       const blob = await generateBlob();
       if (!blob) throw new Error('no blob');
-      const file = new File([blob], filename, { type: 'image/png' });
-      const nav = navigator as Navigator & {
-        canShare?: (data?: ShareData) => boolean;
-      };
-      if (nav.canShare?.({ files: [file] })) {
-        await nav.share({
-          files: [file],
-          title: t('share.title'),
-          text: buildText(),
-        });
-        setStatus('idle');
-      } else {
-        // Fallback: download the PNG
-        triggerDownload(blob);
-        flash('saved');
-      }
-    } catch (err) {
-      // AbortError = user dismissed the share sheet; not a failure.
-      if (err instanceof Error && err.name === 'AbortError') {
-        setStatus('idle');
-        return;
-      }
+      const done = await shareImage(blob, filename, t('share.title'), buildText());
+      if (done === 'saved') flash('saved');
+      else setStatus('idle');
+    } catch {
       flash('failed');
     }
-  }, [generateBlob, buildText, t]);
-
-  const triggerDownload = (blob: Blob) => {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  }, [generateBlob, buildText, filename, t]);
 
   const handleDownload = useCallback(async () => {
     setStatus('working');
     try {
       const blob = await generateBlob();
       if (!blob) throw new Error('no blob');
-      triggerDownload(blob);
-      flash('saved');
+      if ((await saveImage(blob, filename, t('share.title'))) === 'saved') flash('saved');
+      else setStatus('idle');
     } catch {
       flash('failed');
     }
-  }, [generateBlob]);
+  }, [generateBlob, filename, t]);
 
   const handleCopyText = useCallback(async () => {
     try {

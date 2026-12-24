@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useLayoutEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { isLightBackground, type ShareBackground } from '../../data/shareBackgrounds';
 import { FalahLogo } from '../FalahLogo';
@@ -189,8 +189,27 @@ export const ShareableCard = forwardRef<HTMLDivElement, ShareableCardProps>(
     const height = SHARE_SIZES[options.size];
     const square = options.size === 'square', story = options.size === 'story';
     const classic = options.style === 'classic';
-    const rowPad = square ? '11px 26px' : story ? '24px 30px' : '17px 26px';
+    const rowPad = square ? 'calc(11px * var(--fit, 1)) 26px' : story ? 'calc(24px * var(--fit, 1)) 30px' : 'calc(17px * var(--fit, 1)) 26px';
     const showVerse = options.showVerse && !!verse && !square;
+
+    // A long verse or message would push the last line off the picture, so tighten the rows and the verse until it fits.
+    const footerRef = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+      const fit = () => {
+        const foot = footerRef.current;
+        const card = foot?.parentElement;
+        if (!foot || !card) return;
+        const limit = height - (square ? 44 : 56) + 1;
+        for (let k = 100; k >= 40; k -= 4) {
+          card.style.setProperty('--fit', String(k / 100));
+          if (foot.offsetTop + foot.offsetHeight <= limit) break;
+        }
+      };
+      fit();
+      let live = true;
+      document.fonts?.ready.then(() => { if (live) fit(); });
+      return () => { live = false; };
+    });
 
     return (
       <div
@@ -374,7 +393,7 @@ export const ShareableCard = forwardRef<HTMLDivElement, ShareableCardProps>(
                 style={{
                   fontFamily: ARABIC_FONT,
                   direction: 'rtl',
-                  fontSize: 38,
+                  fontSize: 'calc(38px * var(--fit, 1))',
                   lineHeight: 1.7,
                   color: bg.text,
                   marginBottom: 14,
@@ -384,7 +403,7 @@ export const ShareableCard = forwardRef<HTMLDivElement, ShareableCardProps>(
               </div>
               <div
                 style={{
-                  fontSize: 23,
+                  fontSize: 'calc(23px * var(--fit, 1))',
                   fontStyle: 'italic',
                   lineHeight: 1.5,
                   color: bg.muted,
@@ -408,6 +427,7 @@ export const ShareableCard = forwardRef<HTMLDivElement, ShareableCardProps>(
 
         {/* ── Footer ── */}
         <div
+          ref={footerRef}
           style={{
             position: 'relative',
             marginTop: story ? 48 : 'auto',
