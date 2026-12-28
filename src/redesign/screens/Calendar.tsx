@@ -3,7 +3,9 @@ import { useStore } from '../../store/useStore';
 import { gregorianToHijri, hijriToGregorian, HIJRI_MONTHS } from '../../services/hijriService';
 import { useTranslation } from '../../i18n/useTranslation';
 import { Icon } from '../icons';
+import { MoonPic, Pic } from '../pics';
 import { PageHead } from '../shared';
+import { Moon } from '../SkyCard';
 import { useNow, localeFor, shortDay } from '../lib';
 
 type EventKey = 'newYear' | 'ashura' | 'rajab' | 'shaban' | 'ramadan' | 'lastTen' | 'eidFitr' | 'arafah' | 'eidAdha';
@@ -72,9 +74,10 @@ export function CalendarScreen() {
       </PageHead>
       <div className="w3 c-top">
         <div className="fl-card fl-cal">
-          <div className="fl-cal-top">
+          <div className="fl-cal-top night">
+            <Pic name="stars" className="night-pic" eager />
             <button type="button" className="fl-iconbtn" aria-label={t('ui.calendar.prevMonth')} onClick={() => move(-1)}><Icon name="back" className="fl-ico fl-flip" /></button>
-            <div className="m"><b>{monthName[lang]} {view.y}</b><span lang="ar">{monthName.ar}</span></div>
+            <div className="m"><Moon day={selDay} /><b>{monthName[lang]} {view.y}</b><span lang="ar">{monthName.ar}</span></div>
             <button type="button" className="fl-iconbtn" aria-label={t('ui.calendar.nextMonth')} onClick={() => move(1)}><Icon name="chev" className="fl-ico fl-flip" /></button>
           </div>
           <div className="fl-cgrid">
@@ -89,14 +92,14 @@ export function CalendarScreen() {
                 <button key={d} type="button" className={`fl-cday ${gt === today0 ? 'today' : gt < today0 ? 'past' : ''}`} aria-pressed={selDay === d} aria-label={label} onClick={() => setSel(d)}>
                   <b className="tnum">{d}</b>
                   <small className="tnum">{g.toLocaleDateString(locale, g.getDate() === 1 ? { day: 'numeric', month: 'short' } : { day: 'numeric' })}</small>
-                  {(white || ev) && <span className="dot" style={ev ? { background: 'var(--emerald)' } : undefined} />}
+                  {ev ? <span className="dot" style={{ background: 'var(--emerald)' }} /> : white && <i className="full" />}
                 </button>
               );
             })}
           </div>
           <div className="fl-legend">
             <span><i style={{ background: 'var(--emerald)' }} />{t('ui.calendar.today')}</span>
-            <span><i style={{ background: 'var(--gold-fill)' }} />{t('ui.calendar.whiteDays')}</span>
+            <span><i className="full" />{t('ui.calendar.whiteDays')}</span>
           </div>
         </div>
 
@@ -104,6 +107,7 @@ export function CalendarScreen() {
           <h2 className="fl-sh">{selDay} {monthName[lang]}</h2>
           <div className="fl-card">
             <div className="fl-row">
+              <MoonPic day={selDay} />
               <div className="lt">
                 <b>{selG.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b>
                 <span>{selEvent ? t(`ui.calendar.${selEvent.key}`) : selDay >= 13 && selDay <= 15 ? t('ui.calendar.whiteDay') : t('ui.calendar.noOccasion')}</span>
@@ -117,6 +121,7 @@ export function CalendarScreen() {
               const n = Math.round((startOfDay(e.g).getTime() - today0) / 86400000);
               return (
                 <div key={`${e.key}${e.g.getTime()}`} className="fl-row">
+                  <Pic name={`day-${e.key}`} />
                   <div className="lt"><b>{t(`ui.calendar.${e.key}`)}</b><span>{e.g.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>
                   <span className={`fl-pill ${e.m === 9 || e.m === 10 || e.m === 12 ? '' : 'gold'}`}>{t('ui.calendar.inDays', { n })}</span>
                 </div>

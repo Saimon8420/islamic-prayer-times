@@ -7,6 +7,7 @@ import { useStore } from '../../store/useStore';
 import { useTranslation } from '../../i18n/useTranslation';
 import { shareImage } from '../../lib/shareFile';
 import { Icon } from '../icons';
+import { Pic } from '../pics';
 import { PageHead, Segmented, Switch } from '../shared';
 import { localeFor, shortDay, useFormatTime, useNow, usePrayerNames, useToast } from '../lib';
 
@@ -97,6 +98,7 @@ export function ScheduleScreen() {
   const sheet = (copy: boolean) => (
     <section className={`fl-card sheet ${copy ? 'wide' : ''}`} ref={copy ? wide : undefined}>
       <header>
+        <Pic name="skyline" className="skyline" eager />
         <div><h2>{title}</h2><p>{location.name}. {range}</p></div>
         <div className="br">{t('common.appName')}<small>{t('ui.table.brand')}</small></div>
       </header>

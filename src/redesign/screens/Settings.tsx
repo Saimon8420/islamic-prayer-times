@@ -12,6 +12,7 @@ import { LANGUAGE_OPTIONS } from '../../i18n';
 import type { Language } from '../../i18n/types';
 import { developerProjects } from '../../data/developerProjects';
 import { Icon } from '../icons';
+import { Pic } from '../pics';
 import { PageHead, Switch, Segmented } from '../shared';
 import { PRAYER_KEYS, useFormatTime, usePrayerDay, usePrayerNames } from '../lib';
 
@@ -133,6 +134,7 @@ export function SettingsScreen() {
               const on = !!s.prayerAlerts?.[k];
               return (
                 <div key={k} className="fl-row">
+                  <Pic name={k} />
                   <div className="lt"><b>{name}</b><span>{!on || !at ? t('ui.settings.noAlert') : t(k === 'sunrise' ? 'ui.settings.reminderAt' : 'ui.settings.adhanAt', { time: fmt(at) })}</span></div>
                   <Switch label={t('ui.today.alertLabel', { prayer: name })} checked={on} disabled={!s.notificationsEnabled} onChange={(v) => s.setPrayerAlert(k, v)} />
                 </div>

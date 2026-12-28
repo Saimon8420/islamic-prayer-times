@@ -4,11 +4,12 @@ import { useStore } from '../../store/useStore';
 import { useTranslation } from '../../i18n/useTranslation';
 import { clockIn, deviceTz, minutesIn, offsetBetween, partsIn, placeBySlug, placeName, PLACES, SLOTS, statusAt, timesAt, type Place, type Rules, type SlotKey, type Spot } from '../../lib/places';
 import { PATH } from '../../lib/routes';
+import { CityPic } from '../CityPic';
 import { Icon } from '../icons';
 import { Link } from '../Link';
 import { navigate } from '../router';
 import { PageHead, Segmented } from '../shared';
-import { DAY_COLOURS, localeFor, useDuration, useNow, usePrayerNames, useRules } from '../lib';
+import { DAY_COLOURS, localeFor, useDuration, useMinute, usePrayerNames, useRules } from '../lib';
 import { GlobeView } from './Globe';
 
 export function ExploreScreen({ view }: { view?: 'globe' }) {
@@ -38,11 +39,18 @@ function dayParts(spot: Spot, now: Date, rules: Rules): [number, number][] {
   return cuts.map(([part, from], i): [number, number] => [part, (cuts[i + 1]?.[1] ?? 100) - from]).filter(([, width]) => width > 0);
 }
 
-interface Row extends Spot { key: string; name: string; sub: string; mine: boolean }
+interface Row extends Spot { key: string; art: string; name: string; sub: string; mine: boolean }
+
+/** The listed city closest to a saved location, for its picture. */
+const cityAt = (l: { lat: number; lon: number }) => {
+  const away = (p: Place) => Math.hypot(p.lat - l.lat, p.lon - l.lon);
+  const p = PLACES.reduce((a, b) => (away(b) < away(a) ? b : a));
+  return away(p) < 0.3 ? p.slug : 'other';
+};
 
 function CitiesView() {
   const { t, language } = useTranslation();
-  const now = useNow(10000);
+  const now = useMinute();
   const names = usePrayerNames();
   const rules = useRules();
   const dur = useDuration();
@@ -62,8 +70,8 @@ function CitiesView() {
       .map(placeBySlug)
       .filter((p): p is Place => !!p && !(location && Math.abs(p.lat - location.lat) < 0.3 && Math.abs(p.lon - location.lon) < 0.3))
       .sort((a, b) => offsetBetween(b.tz, 'UTC', at) - offsetBetween(a.tz, 'UTC', at))
-      .map((p) => ({ key: p.slug, name: placeName(p, language), sub: p.country, mine: false, lat: p.lat, lon: p.lon, tz: p.tz }));
-    return location ? [{ key: 'me', name: location.name.split(',')[0], sub: t('ui.cities.yours'), mine: true, lat: location.lat, lon: location.lon, tz: home }, ...cities] : cities;
+      .map((p) => ({ key: p.slug, art: p.slug, name: placeName(p, language), sub: p.country, mine: false, lat: p.lat, lon: p.lon, tz: p.tz }));
+    return location ? [{ key: 'me', art: cityAt(location), name: location.name.split(',')[0], sub: t('ui.cities.yours'), mine: true, lat: location.lat, lon: location.lon, tz: home }, ...cities] : cities;
   }, [slugs, location, language, home, t]);
 
   const states = rows.map((r) => ({ row: r, status: statusAt(r, now, rules), parts: dayParts(r, now, rules) }));
@@ -95,7 +103,7 @@ function CitiesView() {
           const diff = dayIndex(r.tz) - dayIndex(home);
           return (
             <div key={r.key} className={`cr ${r.mine ? 'me' : ''}`}>
-              <div className="n"><b>{r.name}</b><small>{r.sub}</small></div>
+              <div className="n"><CityPic slug={r.art} now={now.getTime()} times={s.times} /><div><b>{r.name}</b><small>{r.sub}</small></div></div>
               <div className="ck tnum"><span className="ltr">{clockIn(now, r.tz, use24)}</span><small>{t(diff < 0 ? 'ui.cities.yesterday' : diff > 0 ? 'ui.cities.tomorrow' : 'ui.cities.today')}</small></div>
               <div className="st">
                 <div className="day" role="img" aria-label={t('ui.cities.fullDay', { city: r.name })}>

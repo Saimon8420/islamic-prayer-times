@@ -7,14 +7,15 @@ import { PATH, placePath, placesPath } from '../../lib/routes';
 import { Icon } from '../icons';
 import { Link } from '../Link';
 import { navigate } from '../router';
+import { Pic } from '../pics';
 import { PageHead } from '../shared';
 import { RamadanAtPlace } from '../Ramadan';
-import { localeFor, shortDay, useNow, usePrayerNames, useRules, useToast } from '../lib';
+import { localeFor, shortDay, useMinute, usePrayerNames, useRules, useToast } from '../lib';
 
 /** Prayer times for one city, in that city's own time. Works without a saved location. */
 export function PlaceScreen({ slug }: { slug: string }) {
   const { t, language } = useTranslation();
-  const now = useNow(10000);
+  const now = useMinute();
   const names = usePrayerNames();
   const rules = useRules();
   const toast = useToast();
@@ -56,7 +57,7 @@ export function PlaceScreen({ slug }: { slug: string }) {
           : <button type="button" className="fl-btn" onClick={compare}><Icon name="explore" />{t('ui.place.compare')}</button>}
       </PageHead>
       <div className="fl-card six2">
-        {SLOTS.map((k) => <div key={k} className={k === status.current ? 'on' : ''}><small>{names[k]}</small><b className="tnum ltr">{clock(status.times[k])}</b></div>)}
+        {SLOTS.map((k) => <div key={k} className={k === status.current ? 'on' : ''}><Pic name={`wide-${k}`} eager /><small>{names[k]}</small><b className="tnum ltr">{clock(status.times[k])}</b></div>)}
       </div>
       <div className="cp">
         <section className="fl-card plain-sheet">
