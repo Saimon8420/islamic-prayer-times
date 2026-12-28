@@ -1,5 +1,5 @@
 /** Titles and descriptions for search engines. Kept free of React so the build script can use it too. */
-import { categories, duas } from '../data/duas';
+import { categories, DUA_COUNT, DUA_TOTAL } from '../data/duaCategories';
 import { duaPath, PATH, placePath, placesPath, type Page } from './routes';
 import { placeBySlug } from './places';
 
@@ -14,7 +14,7 @@ const PAGES: Record<string, Omit<Meta, 'path'>> = {
   qibla: { title: 'Qibla Direction: Online Compass and Map | Falah', description: 'Find the Qibla from where you are. Use your phone as a compass, or see the direction in degrees, the distance to Makkah and the line on a world map.', image: OG('qibla') },
   fasting: { title: 'Suhoor and Iftar Time Today, White Days | Falah', description: 'Today’s suhoor and iftar times for your location with a live countdown, Monday and Thursday fasts, the next White Days and a counter for fasts to make up.', image: OG('fasting') },
   calendar: { title: 'Hijri Calendar with Gregorian Dates | Falah', description: 'The Islamic calendar beside the Gregorian one, with Ramadan, both Eids, Arafah, Ashura and the White Days. Adjust the date to your local moon sighting.', image: OG('calendar') },
-  duas: { title: `${duas.length} Duas in Arabic with Meaning and Source | Falah`, description: `${duas.length} duas from the Quran and hadith in Arabic with English meaning and a source you can open: morning and evening, prayer, travel, food, protection, Ramadan and more.`, image: OG('duas') },
+  duas: { title: `${DUA_TOTAL} Duas in Arabic with Meaning and Source | Falah`, description: `${DUA_TOTAL} duas from the Quran and hadith in Arabic with English meaning and a source you can open: morning and evening, prayer, travel, food, protection, Ramadan and more.`, image: OG('duas') },
   schedule: { title: 'Printable Prayer Timetable: Monthly and Ramadan Calendar | Falah', description: 'Make a prayer timetable for your city on one A4 page. Print it, save it as a PDF or share it as an image. Monthly and Ramadan versions with suhoor and iftar.', image: OG('timetable') },
   explore: { title: 'Prayer Times Around the World, City by City | Falah', description: 'See which prayer it is right now in Makkah, Istanbul, London, New York, Jakarta and more, side by side with your own city and your own time.', image: OG('explore') },
   globe: { title: 'Live Prayer Globe: Watch the Adhan Travel the World | Falah', description: 'A globe coloured by prayer time. Play one day and watch Fajr, Dhuhr, Asr, Maghrib and Isha move west across the earth with the sun.', image: OG('explore') },
@@ -50,7 +50,7 @@ export function metaFor(page: Page): Meta {
   }
   if (page.route === 'duas' && page.dua) {
     const c = categories.find((x) => x.id === page.dua)!;
-    const n = duas.filter((d) => d.category === c.id).length;
+    const n = DUA_COUNT[c.id];
     return {
       title: `${duaTitle(c.label)} in Arabic with Meaning | Falah`,
       description: `${duaTitle(c.label)} in Arabic with English meaning: ${n} duas, each with its source in the Quran or hadith so you can check it.`,

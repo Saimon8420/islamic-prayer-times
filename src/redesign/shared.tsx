@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './icons';
 import { ToastCtx } from './lib';
+import { Pic } from './pics';
 import { sourceUrl } from '../lib/sources';
 
 /* ───────── toast ───────── */
@@ -43,9 +44,10 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   );
 }
 
-export function PageHead({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
+export function PageHead({ title, subtitle, pic, children }: { title: string; subtitle?: string; pic?: string; children?: ReactNode }) {
   return (
     <div className="fl-head">
+      {pic && <Pic name={pic} eager />}
       <div>
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}

@@ -7,7 +7,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
-import { duas, categories, type DuaCategory } from "../../data/duas";
+import { duas } from "../../data/duas";
+import { categories, type DuaCategory } from "../../data/duaCategories";
 import { useTranslation } from "../../i18n/useTranslation";
 
 function getDuaOfTheDay() {

@@ -14,13 +14,14 @@ import { goBack, navigate, usePage } from './router';
 import { ToastProvider, PageHead } from './shared';
 import { usePageMeta } from './usePageMeta';
 import { TodayScreen } from './screens/Today';
+import { loadShare } from './loadShare';
 import { QiblaScreen } from './screens/Qibla';
 import { FastingScreen } from './screens/Fasting';
 import { CalendarScreen } from './screens/Calendar';
-import { DuasScreen } from './screens/Duas';
-import { SettingsScreen } from './screens/Settings';
 
-const load = { explore: () => import('./screens/Explore'), schedule: () => import('./screens/Schedule'), place: () => import('./screens/Place') };
+const load = { explore: () => import('./screens/Explore'), schedule: () => import('./screens/Schedule'), place: () => import('./screens/Place'), duas: () => import('./screens/Duas'), settings: () => import('./screens/Settings'), share: loadShare };
+const DuasScreen = lazy(() => load.duas().then((m) => ({ default: m.DuasScreen })));
+const SettingsScreen = lazy(() => load.settings().then((m) => ({ default: m.SettingsScreen })));
 const ExploreScreen = lazy(() => load.explore().then((m) => ({ default: m.ExploreScreen })));
 const ScheduleScreen = lazy(() => load.schedule().then((m) => ({ default: m.ScheduleScreen })));
 const PlaceScreen = lazy(() => load.place().then((m) => ({ default: m.PlaceScreen })));
@@ -95,7 +96,7 @@ export function AppShell({ locationPrompt }: { locationPrompt?: ReactNode }) {
 
   // fetch the bigger pages while nothing else is going on, so opening them is instant
   useEffect(() => {
-    const id = setTimeout(() => { load.explore().catch(() => {}); load.schedule().catch(() => {}); }, 3000);
+    const id = setTimeout(() => { for (const k of ['duas', 'settings', 'explore', 'schedule', 'share'] as const) load[k]().catch(() => {}); }, 3000);
     return () => clearTimeout(id);
   }, []);
 

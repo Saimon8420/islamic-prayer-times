@@ -16,20 +16,26 @@ await build({
       export * from './src/lib/meta';
       export * from './src/lib/ramadan';
       export { locales } from './src/i18n';
-      export { duas, categories } from './src/data/duas';
+      export { duas } from './src/data/duas';
+      export { categories, DUA_COUNT } from './src/data/duaCategories';
       export { sourceUrl } from './src/lib/sources';
       export { calculateQibla, calculateDistanceToMakkah } from './src/services/prayerService';`,
     resolveDir: root, loader: 'ts',
   },
   bundle: true, format: 'esm', platform: 'node', outfile: bundle, logLevel: 'warning',
 });
-const { PLACES, SLOTS, clockIn, nearbyPlaces, yearTimes, PATH, placePath, placesPath, locales, FASTS, DIVISIONS, fastOn, fastsAt, fastingFaq, ramadanAt, ramadanWords, rangeText, speakerFor, startText, yearText, duaPath, metaFor, duaTitle, SITE, duas, categories, sourceUrl, calculateQibla, calculateDistanceToMakkah } = await import(pathToFileURL(bundle).href);
+const { PLACES, SLOTS, clockIn, nearbyPlaces, yearTimes, PATH, placePath, placesPath, locales, FASTS, DIVISIONS, fastOn, fastsAt, fastingFaq, ramadanAt, ramadanWords, rangeText, speakerFor, startText, yearText, duaPath, metaFor, duaTitle, SITE, duas, categories, DUA_COUNT, sourceUrl, calculateQibla, calculateDistanceToMakkah } = await import(pathToFileURL(bundle).href);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const link = (to, text) => `<a href="${to}">${esc(text)}</a>`;
 const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const NAMES = { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
 const NAMES_BN = { fajr: 'ফজর', sunrise: 'সূর্যোদয়', dhuhr: 'যোহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'ইশা' };
+for (const c of categories) {
+  const n = duas.filter((d) => d.category === c.id).length;
+  if (n !== DUA_COUNT[c.id]) throw new Error(`DUA_COUNT says ${DUA_COUNT[c.id]} for ${c.id}, but there are ${n}: fix src/data/duaCategories.ts`);
+}
+
 const NAV = [[PATH.today, 'Today'], [PATH.qibla, 'Qibla'], [PATH.fasting, 'Fasting'], [PATH.calendar, 'Hijri calendar'], [PATH.duas, 'Duas'], [PATH.schedule, 'Monthly times'], [PATH.explore, 'Explore'], [PATH.places, 'Prayer times by city']];
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');

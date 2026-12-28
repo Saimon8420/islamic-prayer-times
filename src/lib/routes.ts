@@ -1,5 +1,5 @@
 /** Page addresses. Kept free of React so the build script can use it too. */
-import { categories, type DuaCategory } from '../data/duas';
+import { categories, type DuaCategory } from '../data/duaCategories';
 import { placeBySlug } from './places';
 
 export type Route = 'today' | 'qibla' | 'fasting' | 'calendar' | 'duas' | 'schedule' | 'explore' | 'settings' | 'more' | 'places' | 'place' | 'notFound';

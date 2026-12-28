@@ -249,13 +249,14 @@ html[dir='rtl'] .fl-switch[aria-checked='true']::after { transform: translateX(-
 .fl-fast > p { margin: 16px 0 0; color: var(--ink-2); font-size: 14px; font-weight: 600; }
 .fl-stepper { display: flex; align-items: center; gap: 4px; }
 .fl-stepper b { min-width: 30px; text-align: center; font-size: 18px; font-weight: 800; }
-.fl-sunnah { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 12px; }
+.fl-sunnah { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 12px; }
 .fl-sunnah div { text-align: center; padding: 10px 0; border-radius: 14px; font-size: 12px; font-weight: 800; color: var(--ink-3); }
 .fl-sunnah div b { display: block; font-size: 17px; color: var(--ink); }
 .fl-sunnah div.s { background: var(--gold-soft); }
 .fl-sunnah div.s b { color: var(--gold); }
 .fl-sunnah div.t { background: var(--ink); color: var(--bg); }
 .fl-sunnah div.t b { color: var(--bg); }
+@media (max-width: 350px) { .fl-sunnah { gap: 2px; padding: 12px 6px; } .fl-sunnah div { font-size: 11px; } }
 
 /* ───────── Calendar ───────── */
 .fl-cal { padding: 20px; }
@@ -610,6 +611,8 @@ button.sk-chip:hover { background: var(--surface); }
 .tt-nav { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; padding: 8px; font-weight: 800; }
 .sheet { background: #fff; color: #0f1b33; padding: 26px 28px; }
 .sheet.wide { width: 900px; box-shadow: none; border-radius: 0; }
+/* the shared picture must hold the whole table, never a scrollbar */
+.sheet.wide .scr { overflow: visible; }
 .off-screen { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; }
 .sheet header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid #0f7a52; padding-bottom: 12px; margin-bottom: 6px; }
 .sheet h2 { font-size: 25px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
@@ -763,6 +766,76 @@ button.sk-chip:hover { background: var(--surface); }
   :is(.sheet:not(.wide), .plain-sheet) th { font-size: 9.5px; }
   :is(.sheet:not(.wide), .plain-sheet) :is(td, th) { padding-inline: 1px; }
 }
+/* ───────── small pictures on the other pages (made by npm run gen:scenes) ───────── */
+.pic { display: block; flex: none; width: 56px; height: 46px; border-radius: 12px; object-fit: cover; object-position: 50% 100%; overflow: hidden; }
+.pic svg { width: 100%; height: 100%; }
+.dark .pic, .dark .trip-pic { opacity: .84; }
+.moon-pic { display: grid; place-items: center; background: radial-gradient(circle at 12% 20%, #fff 0 .8px, transparent 1.3px), radial-gradient(circle at 84% 16%, #fff 0 .9px, transparent 1.4px), radial-gradient(circle at 90% 62%, #ffffffb0 0 .7px, transparent 1.2px), radial-gradient(circle at 16% 72%, #ffffffb0 0 .7px, transparent 1.2px), linear-gradient(#0a1536, #2f437c); }
+.moon-pic svg { width: 27px; height: 27px; border-radius: 50%; box-shadow: 0 0 12px 3px rgba(251, 238, 197, .22); }
+.fl-head > .pic { width: 76px; height: 62px; border-radius: 16px; }
+.fl-head > .pic + div { flex: 1; min-width: 0; }
+
+/* Qibla: from here to Makkah */
+.trip { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 14px 0 30px; border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; background: linear-gradient(#bfe2f3, #eef7ee 72%); }
+.dark .trip { background: linear-gradient(#24385c, #3d5566 72%); }
+.trip-pic { display: block; width: 150px; aspect-ratio: 150 / 96; flex: none; margin-bottom: -10px; }
+.trip-arc { flex: 1; min-width: 0; height: 62px; margin: 0 -14px 22px; position: relative; z-index: 1; fill: none; stroke: #0f1b33; stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+.dark .trip-arc { stroke: #fff; }
+.trip p { position: absolute; inset: auto 0 0; height: 30px; margin: 0; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(90deg, #4fa36f 20%, #e9dcc0 80%); font-size: 13px; }
+[dir='rtl'] .trip p { background: linear-gradient(-90deg, #4fa36f 20%, #e9dcc0 80%); }
+.trip b { color: #0f1b33; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trip b:last-child { width: 114px; flex: none; text-align: center; }
+
+/* Fasting: suhoor at dawn, iftar at sunset */
+.fl-ftile.dawn, .fl-ftile.dusk { position: relative; overflow: hidden; isolation: isolate; padding-bottom: 50px; color: #fff; background: linear-gradient(#13224c, #3f5688 62%, #a98795); }
+.fl-ftile.dusk { background: linear-gradient(#4a2352, #a33f5c 58%, #ea7a52); }
+.fl-ftile .land { position: absolute; inset: auto 0 0; width: 100%; height: auto; aspect-ratio: 170 / 44; min-height: 44px; max-height: 80px; z-index: -1; object-fit: cover; object-position: 100% 100%; }
+[dir='rtl'] .fl-ftile .land { scale: -1 1; }
+.fl-ftile.dawn > span, .fl-ftile.dusk > span { color: #fff; }
+
+/* Calendar: the month under its own moon */
+.fl-cal { overflow: hidden; }
+.fl-cal-top.night { position: relative; isolation: isolate; margin: -20px -20px 14px; padding: 18px 20px 26px; color: #fff; background: linear-gradient(#0a1536, #243a78); }
+.night-pic { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; object-fit: cover; object-position: 50% 100%; }
+.night .m { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; text-align: start; }
+.night .sk-moon { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 34px 8px rgba(251, 238, 197, .22); }
+.night .m b { font-size: 21px; align-self: end; line-height: 1.25; }
+.night .m span { color: #d5dcf2; align-self: start; }
+.night .fl-iconbtn { color: #fff; }
+.night .fl-iconbtn:hover:not(:disabled) { background: rgba(255, 255, 255, .14); }
+.full { position: absolute; top: 8px; inset-inline-end: 10px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 62% 38%, #dccb98 0 1.6px, transparent 2px), radial-gradient(circle at 42% 66%, #dccb98 0 1.3px, transparent 1.7px), #fbeec5; box-shadow: 0 0 0 1px #c9a95a; }
+.fl-legend .full { position: static; width: 12px; height: 12px; vertical-align: -2px; }
+
+/* Duas: beads that fill, and a picture for each category */
+.fl-tasbih { position: relative; isolation: isolate; overflow: hidden; min-height: 176px; }
+.fl-tasbih .fl-tbtn { margin-block: -8px 18px; }
+.bead { fill: var(--raised); stroke: var(--dim); stroke-width: 1.2; }
+.bead.on { fill: var(--emerald); stroke: var(--emerald); }
+.fl-tbtn .tassel { inset: 112px auto auto 50%; width: 24px; height: 34px; margin-left: -12px; transform: none; }
+.tas-arch { position: absolute; inset-block: 0; inset-inline-end: 0; width: 340px; height: 100%; z-index: -1; object-fit: cover; object-position: 100% 100%; }
+.with-pic { display: inline-flex; align-items: center; gap: 8px; padding-inline-start: 6px; }
+.with-pic .pic { width: 30px; height: 30px; border-radius: 50%; }
+.fl-dua .top b { display: flex; align-items: center; gap: 12px; }
+.fl-dua .top .pic { width: 46px; height: 38px; border-radius: 10px; }
+
+/* Monthly times, Explore, city pages */
+.sheet header { position: relative; }
+.skyline { position: absolute; bottom: 0; inset-inline-end: 96px; width: 233px; height: 42px; }
+.cr .n { display: flex; align-items: center; gap: 12px; }
+.cr .n > div { min-width: 0; }
+.six2 .pic { width: calc(100% + 40px); max-width: none; height: 62px; margin: 0 -20px 12px; border-radius: 0; }
+.six2 div { padding-top: 0; }
+@media (max-width: 1280px) { .sheet:not(.wide) .skyline { display: none; } }
+@media (max-width: 760px) {
+  .tas-arch { display: none; }
+  .fl-tasbih { min-height: 0; }
+  .trip-pic { width: 112px; }
+  .trip b:last-child { width: 76px; }
+  .trip-arc { height: 48px; margin: 0 -8px 16px; }
+  .fl-cal-top.night { padding-inline: 10px; }
+  .full { width: 9px; height: 9px; top: 2px; inset-inline-end: 2px; }
+}
+
 @media print {
   @page { size: A4; margin: 10mm; }
   .fl, .fl.fl-bd { background: #fff !important; min-height: 0; }

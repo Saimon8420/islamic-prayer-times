@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ShareCardDialog } from '../../components/share/ShareCardDialog';
+import { lazy, Suspense, useState } from 'react';
 import { IslamicOccasionBanner } from '../../components/common/IslamicOccasionBanner';
 import { useStore } from '../../store/useStore';
 import { useTracker, dayKey, type TrackedPrayer } from '../../store/useTracker';
@@ -19,6 +18,9 @@ import arcadeDark from '../../assets/scenes/arcade-dark.svg';
 import iftarArt from '../../assets/scenes/iftar.svg';
 import iftarDark from '../../assets/scenes/iftar-dark.svg';
 import { useMinute, usePrayerDay, useFormatTime, useDuration, useToast, localeFor, type PrayerSlot } from '../lib';
+import { loadShare } from '../loadShare';
+
+const ShareCardDialog = lazy(() => loadShare().then((m) => ({ default: m.ShareCardDialog })));
 
 const QDIR = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
 const QTO = ['N', 'E', 'S', 'W'] as const;
@@ -73,6 +75,7 @@ export function TodayScreen() {
   const direction = useDirection();
   const [offset, setOffset] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
+  const [shareUsed, setShareUsed] = useState(false);
   const viewDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, 12);
   const today = usePrayerDay(now);
   const shown = usePrayerDay(viewDate);
@@ -188,7 +191,7 @@ export function TodayScreen() {
         </div>
         <div className="sk-acts">
           <div className="sk-chip"><Icon name="bell" />{t('ui.today.nextAt', { prayer: next.name, time: fmt(next.time) })}</div>
-          <button type="button" className="sk-chip" onClick={() => setShareOpen(true)}><Icon name="share" />{t('share.button')}</button>
+          <button type="button" className="sk-chip" onClick={() => { setShareUsed(true); setShareOpen(true); }}><Icon name="share" />{t('share.button')}</button>
         </div>
       </SkyCard>
 
@@ -313,7 +316,7 @@ export function TodayScreen() {
           <Source of={verse.reference} />
         </div>
       </article>
-      <ShareCardDialog open={shareOpen} onOpenChange={setShareOpen} />
+      {shareUsed && <Suspense fallback={null}><ShareCardDialog open={shareOpen} onOpenChange={setShareOpen} /></Suspense>}
     </div>
   );
 }
