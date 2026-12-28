@@ -41,12 +41,22 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x android/gradlew
 
-      - name: Build debug APK
+      - name: Build signed APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FALAH_KEYSTORE_BASE64 }}
+          FALAH_KEY_PASSWORD: ${{ secrets.FALAH_KEY_PASSWORD }}
+          FALAH_KEYSTORE: ${{ runner.temp }}/falah.p12
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "The signing key secret is missing"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$FALAH_KEYSTORE"
+          ./gradlew assembleRelease
+          rm -f "$FALAH_KEYSTORE"
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk islamic-prayer-times.apk
+      - name: Check signature and rename APK
+        run: |
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+          cp android/app/build/outputs/apk/release/app-release.apk islamic-prayer-times.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

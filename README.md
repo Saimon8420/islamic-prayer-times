@@ -337,7 +337,7 @@ The pictures are drawn by code in `scripts/scenes/`. This writes the sky card sc
 npm run build:apk
 ```
 
-Requires Android SDK and JDK 21. The APK will be at `android/app/build/outputs/apk/debug/app-debug.apk`. (The CI workflow renames this to `islamic-prayer-times.apk` when attaching it to a GitHub Release.)
+Requires Android SDK and JDK 21. The APK will be at `android/app/build/outputs/apk/debug/app-debug.apk`. (GitHub Releases carry the signed release APK, named `islamic-prayer-times.apk`. A debug APK built here can't install over it.)
 
 ### Other Capacitor Commands
 
@@ -379,15 +379,15 @@ The project includes a GitHub Actions workflow (`.github/workflows/build-apk.yml
 
 1. **Triggers** on git tag push (`v*`) or manual dispatch
 2. **Builds** the web app and syncs with Capacitor
-3. **Assembles** a debug APK with Gradle
+3. **Assembles** a release APK with Gradle, signed with the permanent key kept in the repo's secrets, so new versions install over old ones (from 1.9.1 on)
 4. **Uploads** the APK as a GitHub artifact
 5. **Creates** a GitHub Release with the APK attached
 
 To trigger a release:
 
 ```bash
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.9.1
+git push origin v1.9.1
 ```
 
 The "Download APK" badge at the top points to `releases/latest/download/islamic-prayer-times.apk`, so it **always serves the most recent release** — once a new tag's build publishes, the same link delivers the new APK with no edit needed.
