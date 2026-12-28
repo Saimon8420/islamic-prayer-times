@@ -14,6 +14,20 @@ export function useNow(ms = 1000): Date {
   return now;
 }
 
+/** Current time for screens that show whole minutes: wakes at :00 and :30 (where rounding changes), and when the app is opened again. */
+export function useMinute(): Date {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    let id: ReturnType<typeof setTimeout>;
+    const tick = () => { clearTimeout(id); setNow(new Date()); id = setTimeout(tick, 30000 - (Date.now() % 30000) + 20); };
+    const back = () => { if (!document.hidden) tick(); };
+    id = setTimeout(tick, 30000 - (Date.now() % 30000) + 20);
+    document.addEventListener('visibilitychange', back);
+    return () => { clearTimeout(id); document.removeEventListener('visibilitychange', back); };
+  }, []);
+  return now;
+}
+
 export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 export const PRAYER_KEYS: PrayerKey[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 const TITLE: Record<PrayerKey, keyof typeof PRAYER_NAMES> = { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
