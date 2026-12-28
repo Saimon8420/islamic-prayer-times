@@ -98,6 +98,7 @@
 
 ### Addresses and Search
 - Every page has its own address (`/qibla`, `/duas/travel`, `/prayer-times/sylhet`); old `#` links still work
+- The 64 districts also have Bangla pages (`/bn/prayer-times/sylhet`), each with the full sehri and iftar table for the coming Ramadan, worked out from the date
 - `npm run build:web` writes a ready HTML page for each address with its own title, description and share image, plus `sitemap.xml` (232 addresses)
 
 ### Notifications & Adhan
