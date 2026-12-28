@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.mjs",
+    "gen:scenes": "node scripts/scenes/build.mjs",
     "gen:bd": "node scripts/gen-bd-locations.mjs",
     "validate:bd": "node scripts/validate-bd-locations.mjs",
     "cap:sync": "npx cap sync",
