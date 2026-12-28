@@ -6,6 +6,7 @@ import { PATH } from '../../lib/routes';
 import { Icon } from '../icons';
 import { Link } from '../Link';
 import { PageHead } from '../shared';
+import { RamadanOnFasting } from '../Ramadan';
 import { useNow, usePrayerDay, useFormatTime, useToast, hms, localeFor, shortDay } from '../lib';
 
 export function FastingScreen() {
@@ -113,6 +114,7 @@ export function FastingScreen() {
           </div>
         </div>
       </div>
+      <RamadanOnFasting now={now} />
     </>
   );
 }

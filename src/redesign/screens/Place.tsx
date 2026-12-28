@@ -3,11 +3,12 @@ import { CALCULATION_METHODS, calculateDistanceToMakkah, calculateQibla } from '
 import { useStore } from '../../store/useStore';
 import { useTranslation } from '../../i18n/useTranslation';
 import { clockIn, deviceTz, nearbyPlaces, offsetBetween, partsIn, placeBySlug, placeName, PLACES, SLOTS, statusAt, timesAt, yearTimes, type Place } from '../../lib/places';
-import { PATH, placePath } from '../../lib/routes';
+import { PATH, placePath, placesPath } from '../../lib/routes';
 import { Icon } from '../icons';
 import { Link } from '../Link';
 import { navigate } from '../router';
 import { PageHead } from '../shared';
+import { RamadanAtPlace } from '../Ramadan';
 import { localeFor, shortDay, useNow, usePrayerNames, useRules, useToast } from '../lib';
 
 /** Prayer times for one city, in that city's own time. Works without a saved location. */
@@ -49,7 +50,7 @@ export function PlaceScreen({ slug }: { slug: string }) {
 
   return (
     <>
-      <nav className="crumb" aria-label={t('ui.place.crumb')}><Link to="/">{t('common.appName')}</Link> / <Link to={PATH.places}>{t('ui.place.crumb')}</Link> / {city}</nav>
+      <nav className="crumb" aria-label={t('ui.place.crumb')}><Link to="/">{t('common.appName')}</Link> / <Link to={placesPath(language)}>{t('ui.place.crumb')}</Link> / {city}</nav>
       <PageHead title={t('ui.place.title', { city })} subtitle={t('ui.place.sub', { date: date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), time: clock(now), city })}>
         {sameClock ? !already && <button type="button" className="fl-btn" onClick={use}><Icon name="pin" />{t('ui.place.use', { city })}</button>
           : <button type="button" className="fl-btn" onClick={compare}><Icon name="explore" />{t('ui.place.compare')}</button>}
@@ -70,6 +71,7 @@ export function PlaceScreen({ slug }: { slug: string }) {
           <section className="fl-card near"><h2>{t('ui.place.near')}</h2><PlaceLinks places={nearbyPlaces(p)} /></section>
         </div>
       </div>
+      {p.nameBn && <RamadanAtPlace place={p} now={now} />}
       <h2 className="fl-sh">{t('ui.place.year', { city })}</h2>
       <section className="fl-card plain-sheet">
         <div className="scr"><table>
@@ -83,7 +85,7 @@ export function PlaceScreen({ slug }: { slug: string }) {
 
 function PlaceLinks({ places }: { places: Place[] }) {
   const { language } = useTranslation();
-  return <div className="links">{places.map((x) => <Link key={x.slug} to={placePath(x.slug)}>{placeName(x, language)}</Link>)}</div>;
+  return <div className="links">{places.map((x) => <Link key={x.slug} to={placePath(x.slug, language)}>{placeName(x, language)}</Link>)}</div>;
 }
 
 export function PlacesScreen() {

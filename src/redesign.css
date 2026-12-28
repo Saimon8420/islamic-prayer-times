@@ -542,10 +542,51 @@ html[dir='rtl'] .fl-switch[aria-checked='true']::after { transform: translateX(-
 .cp .scr { flex: 1; }
 .cp .scr table { height: 100%; }
 .qa { padding: 4px 22px; }
-.qa details { border-top: 1px solid var(--line); padding: 14px 0; }
+.qa details { border-top: 1px solid var(--line); }
 .qa details:first-child { border: 0; }
-.qa summary { font-weight: 800; cursor: pointer; font-size: 15.5px; }
-.qa p { color: var(--ink-2); margin: 8px 0 0; line-height: 1.6; font-size: 15px; }
+.qa summary { font-weight: 800; cursor: pointer; font-size: 15.5px; line-height: 1.45; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 14px 0; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: -5px 5px 0; border: solid var(--emerald); border-width: 0 2.4px 2.4px 0; border-radius: 1px; transform: rotate(45deg); transition: transform var(--t-med) var(--ease); }
+.qa details[open] summary { padding-bottom: 4px; }
+.qa details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.qa p { color: var(--ink-2); margin: 0; padding-bottom: 16px; line-height: 1.6; font-size: 15px; }
+
+/* Ramadan: 30 fasts for one place, in three parts */
+.rmd { margin-top: 24px; }
+.rmd .lead { color: var(--ink-2); margin: 0 0 20px; line-height: 1.6; font-size: 15px; max-width: 72ch; }
+.tens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.tens > div + div { border-inline-start: 1px solid var(--line); }
+.tens .hd { background: var(--emerald); color: var(--on-emerald); padding: 15px 18px 13px; }
+.tens .hd h3 { font-size: 20px; font-weight: 800; line-height: 1.4; margin: 0; }
+.tens .hd p { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+.tens .scr table { letter-spacing: normal; }
+.fl .tens .scr :is(th, td) { text-align: center; padding: 10px 4px; }
+.fl .tens .scr td { height: 54px; line-height: 1.35; }
+.fl .tens .scr th { font-size: 13.5px; }
+.fl .tens .scr :is(th, td):nth-child(1) { width: 56px; padding-inline-start: 10px; }
+.tens .scr td:nth-child(1) { font-size: 17px; }
+.fl .tens .scr :is(th, td):nth-child(2) { text-align: start; padding-inline-start: 10px; }
+.tens .scr td b { display: block; font-weight: 700; font-size: 15.5px; }
+.tens .scr td small { display: block; font-size: 13.5px; color: var(--ink-2); }
+.tens .scr .juma small { color: var(--emerald); font-weight: 800; }
+.tens .scr :is(th, td):nth-child(3) { width: 84px; background: var(--surface); }
+.tens .scr :is(th, td):nth-child(4) { width: 84px; background: var(--gold-soft); }
+.tens .scr td:nth-child(n + 3) { font-size: 18px; font-weight: 700; }
+.tens .scr td:nth-child(4) { font-weight: 800; }
+.fl .tens .now td { background: var(--emerald-soft); color: var(--emerald); }
+.tens .scr .now td small { color: inherit; }
+.ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 44px; }
+.ask.one { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ask h3 { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; line-height: 1.4; }
+.ask p { margin: 0; color: var(--ink-2); line-height: 1.65; font-size: 15px; }
+.cp.rmd-top { margin-top: 0; }
+.fl .divs .scr :is(th, td):nth-child(2) { text-align: end; display: table-cell; }
+.divs .if { font-weight: 800; }
+.divs td a { color: var(--emerald); text-decoration: none; }
+.divs td a:hover { text-decoration: underline; }
+.divs .links { margin-top: 16px; }
+@media (max-width: 1100px) { .tens { grid-template-columns: minmax(0, 1fr); } .tens > div + div { border: 0; } }
+@media (max-width: 760px) { .ask { grid-template-columns: minmax(0, 1fr); gap: 20px; } .fl .divs .scr th { white-space: normal; vertical-align: bottom; } }
 .near { padding: 18px 20px; }
 .near h2 { font-size: 15px; font-weight: 800; margin: 0 0 12px; }
 .cp .near { flex: 1; }
