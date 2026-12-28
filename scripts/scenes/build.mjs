@@ -1,8 +1,9 @@
-// Draws the pictures on the Today page: npm run gen:scenes
+// Draws every picture in the app: npm run gen:scenes
 // Everything is worked out here once, so the page only has to show still images.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { kit } from './kit.mjs';
 import { HERO, iftar, arcade, band } from './scenes.mjs';
+import { PICS, CITIES, ABOVE } from './pics.mjs';
 
 const OUT = 'src/assets/scenes';
 const SKIES = JSON.parse(readFileSync(new URL('./skies.json', import.meta.url)));
@@ -43,4 +44,14 @@ for (const [id, { tone, sky }] of Object.entries(SKIES)) {
 for (const [name, svg] of [['iftar', iftar()], ['arcade', arcade()]]) { save(name, svg); save(`${name}-dark`, dimAll(svg)); }
 save('band', band());
 writeFileSync('src/redesign/skies.json', JSON.stringify(skies, null, 1) + '\n');
+
+// the small pictures of the other pages: one file each, so a page only loads its own
+const SMALL = 'src/assets/pics';
+rmSync(SMALL, { recursive: true, force: true });
+mkdirSync(SMALL, { recursive: true });
+let small = 0;
+const thin = (svg) => svg.replace(/ fill="none" (?=stroke)/g, ' fill="none" ').replace(/ +(?=\/?>)/g, '').replace(/(\d)\.0+(?=\D)/g, '$1');
+for (const [name, svg] of Object.entries(PICS)) { const s = thin(svg); small += s.length; writeFileSync(`${SMALL}/pic-${name}.svg`, s); }
+writeFileSync('src/redesign/cities.json', JSON.stringify({ above: ABOVE, land: Object.fromEntries(Object.entries(CITIES).map(([k, v]) => [k, { day: thin(v.day), night: thin(v.night) }])) }) + '\n');
+console.log(`wrote ${SMALL}, ${Object.keys(PICS).length} files, ${Math.round(small / 1024)} KB`);
 console.log(`wrote ${OUT}, ${Math.round(total / 1024)} KB`);
