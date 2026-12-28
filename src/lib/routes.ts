@@ -9,13 +9,20 @@ export const PATH: Record<Exclude<Route, 'place' | 'notFound'>, string> = {
   explore: '/explore', settings: '/settings', more: '/more', places: '/prayer-times',
 };
 
-export interface Page { route: Route; dua?: DuaCategory; view?: 'globe'; slug?: string }
+export interface Page { route: Route; dua?: DuaCategory; view?: 'globe'; slug?: string; /** set when the address itself is in Bangla, e.g. /bn/prayer-times/dhaka */ lang?: 'bn' }
 
-export const placePath = (slug: string) => `/prayer-times/${slug}`;
+/** The districts of Bangladesh also have a page in Bangla. */
+export const placePath = (slug: string, lang?: string) => `${lang === 'bn' && placeBySlug(slug)?.nameBn ? '/bn' : ''}/prayer-times/${slug}`;
+export const placesPath = (lang?: string) => (lang === 'bn' ? '/bn/prayer-times' : PATH.places);
 export const duaPath = (cat?: DuaCategory) => (cat ? `/duas/${cat}` : '/duas');
 
 export function parsePath(pathname: string): Page {
   const path = pathname.replace(/\/index\.html$/, '/').replace(/(.)\/+$/, '$1');
+  if (path.startsWith('/bn/')) {
+    const page = parsePath(path.slice(3));
+    const known = page.route === 'places' || (page.route === 'place' && placeBySlug(page.slug!)!.nameBn);
+    return known && !page.lang ? { ...page, lang: 'bn' } : { route: 'notFound' };
+  }
   const [, first, second, third] = path.split('/');
   if (!third && second) {
     if (first === 'prayer-times' && placeBySlug(second)) return { route: 'place', slug: second };

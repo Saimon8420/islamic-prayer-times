@@ -73,7 +73,7 @@ export function AppShell({ locationPrompt }: { locationPrompt?: ReactNode }) {
   const active: Route = route === 'place' || route === 'places' ? 'explore' : route;
   const label = (r: NavRoute) => t(`ui.nav.${r}`);
   const place = page.slug ? placeBySlug(page.slug) : undefined;
-  usePageMeta(page, language === 'en' ? undefined : place ? t('ui.place.title', { city: placeName(place, language) }) : route === 'places' ? t('ui.cities.pages') : route === 'notFound' ? t('ui.place.missing') : label(route as NavRoute));
+  usePageMeta(page, language === 'en' || page.lang ? undefined : place ? t('ui.place.title', { city: placeName(place, language) }) : route === 'places' ? t('ui.cities.pages') : route === 'notFound' ? t('ui.place.missing') : label(route as NavRoute));
 
   // phone-only "More" page has no meaning on wide screens
   useEffect(() => {

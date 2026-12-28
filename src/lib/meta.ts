@@ -1,11 +1,11 @@
 /** Titles and descriptions for search engines. Kept free of React so the build script can use it too. */
 import { categories, duas } from '../data/duas';
-import { duaPath, PATH, placePath, type Page } from './routes';
+import { duaPath, PATH, placePath, placesPath, type Page } from './routes';
 import { placeBySlug } from './places';
 
 export const SITE = 'https://falah-dev.vercel.app';
 
-export interface Meta { title: string; description: string; path: string; image: string; noindex?: boolean }
+export interface Meta { title: string; description: string; path: string; image: string; noindex?: boolean; /** the same page in each language */ twins?: { en: string; bn: string } }
 
 const OG = (name: string) => `${SITE}/og/${name}.png`;
 
@@ -30,12 +30,23 @@ export const duaTitle = (label: string) => `${label.replace('&', 'and').replace(
 export function metaFor(page: Page): Meta {
   if (page.route === 'place') {
     const p = placeBySlug(page.slug!)!;
-    return {
-      title: p.nameBn ? `Prayer Times in ${p.name} Today (${p.nameBn} নামাজের সময়সূচি) | Falah` : `Prayer Times in ${p.name} Today: Fajr, Dhuhr, Asr, Maghrib, Isha | Falah`,
-      description: `Today’s prayer times in ${p.name}${p.alias ? ` (${p.alias})` : ''}, ${p.country}, with sunrise, suhoor and iftar, the next 7 days, times through the year and the Qibla direction.`,
-      path: placePath(p.slug),
-      image: OG('prayer-times'),
+    const path = placePath(p.slug, page.lang), image = OG('prayer-times');
+    const twins = p.nameBn ? { en: placePath(p.slug), bn: placePath(p.slug, 'bn') } : undefined;
+    if (page.lang === 'bn') return {
+      title: `${p.nameBn}: আজকের নামাজের সময়সূচি, সেহরি ও ইফতার | ফালাহ`,
+      description: `${p.nameBn} জেলার আজকের ফজর, যোহর, আসর, মাগরিব ও ইশার সময়, সেহরি ও ইফতার, পুরো রমজানের সময়সূচি, সামনের ৭ দিন আর কিবলার দিক।`,
+      path, image, twins,
     };
+    return {
+      title: p.nameBn ? `Prayer Times in ${p.name} Today, with Suhoor and Iftar | Falah` : `Prayer Times in ${p.name} Today: Fajr, Dhuhr, Asr, Maghrib, Isha | Falah`,
+      description: `Today’s prayer times in ${p.name}${p.alias ? ` (${p.alias})` : ''}, ${p.country}, with sunrise, suhoor and iftar, ${p.nameBn ? 'the full Ramadan timetable, ' : ''}the next 7 days, times through the year and the Qibla direction.`,
+      path, image, twins,
+    };
+  }
+  if (page.route === 'places') {
+    const twins = { en: placesPath(), bn: placesPath('bn') };
+    if (page.lang === 'bn') return { title: '৬৪ জেলার নামাজের সময়সূচি, সেহরি ও ইফতার | ফালাহ', description: 'বাংলাদেশের ৬৪ জেলার আজকের নামাজের সময়, সেহরি ও ইফতার আর পুরো রমজানের সময়সূচি। আপনার জেলা বেছে নিন।', path: twins.bn, image: OG('home'), twins };
+    return { ...PAGES.places, path: twins.en, twins };
   }
   if (page.route === 'duas' && page.dua) {
     const c = categories.find((x) => x.id === page.dua)!;

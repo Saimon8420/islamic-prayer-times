@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { fromOldHash, parsePath, type Page } from '../lib/routes';
+import { useStore } from '../store/useStore';
 
 /** How many pages deep we are, so the Android back button knows when to leave the app. */
 const depth = () => (window.history.state as { d?: number } | null)?.d ?? 0;
@@ -10,8 +11,14 @@ const fixHash = () => {
   const to = window.location.pathname === '/' ? fromOldHash(window.location.hash) : null;
   if (to) window.history.replaceState({ d: depth() }, '', to);
 };
+/** Opening a Bangla address turns the app to Bangla, so the rest of the visit stays in one language. */
+const followLanguage = () => {
+  const { lang } = parsePath(window.location.pathname);
+  if (lang && useStore.getState().language !== lang) useStore.getState().setLanguage(lang);
+};
 fixHash();
-window.addEventListener('popstate', () => { fixHash(); emit(); });
+followLanguage();
+window.addEventListener('popstate', () => { fixHash(); followLanguage(); emit(); });
 
 let cached: { path: string; page: Page } | null = null;
 const snapshot = () => {
@@ -27,6 +34,7 @@ export function navigate(path: string, opts: { replace?: boolean; keepScroll?: b
   if (path !== window.location.pathname) {
     if (opts.replace) window.history.replaceState({ d: depth() }, '', path);
     else window.history.pushState({ d: depth() + 1 }, '', path);
+    followLanguage();
     emit();
   }
   if (!opts.keepScroll) window.scrollTo(0, 0);

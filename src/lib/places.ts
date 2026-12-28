@@ -95,6 +95,14 @@ export const placeBySlug = (slug: string) => BY_SLUG.get(slug);
 
 export const placeName = (p: { name: string; nameBn?: string }, language: string) => (language === 'bn' && p.nameBn ? p.nameBn : p.name);
 
+/** "of" and "in" a place in Bangla: ঢাকার / ঢাকায়, সিলেটের / সিলেটে, রাজশাহীর / রাজশাহীতে. */
+export function banglaCases(name: string): { of: string; in: string } {
+  if (/ও$/.test(name)) return { of: `${name}য়ের`, in: `${name}য়ে` };
+  if (/[াঁ]$/.test(name)) return { of: `${name}র`, in: `${name}য়` };
+  if (/[িীুূেো]$/.test(name)) return { of: `${name}র`, in: `${name}তে` };
+  return { of: `${name}ের`, in: `${name}ে` };
+}
+
 const km = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
   const r = Math.PI / 180;
   const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2;

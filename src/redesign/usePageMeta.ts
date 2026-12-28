@@ -18,6 +18,12 @@ export function usePageMeta(page: Page, label?: string) {
     tag('meta[property="og:description"]', meta('property', 'og:description'), 'content', m.description);
     tag('meta[property="og:url"]', meta('property', 'og:url'), 'content', SITE + m.path);
     tag('meta[property="og:image"]', meta('property', 'og:image'), 'content', m.image);
+    document.head.querySelectorAll('link[hreflang]').forEach((l) => l.remove());
+    for (const [lang, path] of Object.entries(m.twins ?? {})) {
+      const l = document.createElement('link');
+      l.rel = 'alternate'; l.hreflang = lang; l.href = SITE + path;
+      document.head.append(l);
+    }
     document.head.querySelector('meta[name="robots"]')?.remove();
     if (m.noindex) tag('meta[name="robots"]', meta('name', 'robots'), 'content', 'noindex');
     if (page.route === 'notFound') document.head.querySelector('link[rel="canonical"]')?.remove();
