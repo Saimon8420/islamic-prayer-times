@@ -1,12 +1,18 @@
 # Falah — Prayer, Fasting & Qibla
 
-**Falah** is a comprehensive Islamic prayer times and fasting schedule application built with React, TypeScript, and modern web technologies. Available as a **Progressive Web App (PWA)**, a **web app**, and a **native Android app** (Capacitor) with prayer time notifications and adhan sounds.
+**Falah** shows prayer times, fasting times, the Qibla and the Hijri calendar for where you are. It is free, has no ads and works offline. Use it as a **website**, install it as a **desktop app** on Windows, macOS, Linux or ChromeOS, or get the **Android app** with adhan notifications. All of them come from this one codebase, built with React and TypeScript.
+
+**Open it: [falah-dev.vercel.app](https://falah-dev.vercel.app)**
 
 > *Falah* (فلاح) means "success" — from the call to prayer, *Hayya 'ala'l-Falah* ("Come to success").
 
 [![Download APK](https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android)](https://github.com/Saimon8420/islamic-prayer-times/releases/latest/download/islamic-prayer-times.apk)
 
-> Click the badge above to download and install the latest Android APK directly on your device.
+> Click the badge above for the latest Android APK. For a computer, see [Desktop App](#desktop-app).
+
+![Falah on a computer: the Dhuhr card, today's prayers, fasting, tonight, Qibla and times to avoid prayer](public/screens/desktop.webp)
+
+![Falah on a phone at Fajr, Dhuhr, sunset and Isha, and the Qibla page](docs/readme/phones.webp)
 
 ---
 
@@ -16,12 +22,23 @@
 - Accurate prayer time calculations for Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha
 - Support for 12 different calculation methods used worldwide
 - Two madhab options for Asr calculation (Shafi/Standard and Hanafi)
-- Real-time countdown to the next prayer with `h m s` format and optional seconds toggle
-- Visual progress indicator showing time between prayers
+- Time left until the next prayer, and a bar showing how much of the current one has passed
+- Look at any other day with the arrows above the list
 - Night times: middle of the night and the last third, for Tahajjud
 - Times to avoid prayer: after sunrise, midday and before sunset (approximate, Sahih Muslim 831)
 - Friday card with the Jumu'ah time and the day's sunnahs, each with its source
-- Sky tracker SVG arc showing real-time sun/moon position
+- Qibla in words on the Today page, such as "west, slightly north", with the distance to Makkah
+
+### The Sky Card
+The card at the top of the Today page changes with the time of day.
+
+![The sky card at Fajr, sunrise, Dhuhr, Asr, sunset and Isha](docs/readme/scenes.webp)
+
+- Seven scenes: Fajr, sunrise, Dhuhr, Asr, sunset, Isha and late night, each with its own sky and land
+- The sun follows its path from Fajr to Isha and crosses the horizon at the real sunrise and Maghrib
+- After Maghrib the path runs through the middle of the night and the last third to Fajr, and the moon has the shape of that Hijri day
+- Wide and phone versions of every scene, softer daytime scenes for dark mode, and a mirrored layout for Arabic
+- Light on the device: the scenes are small SVG files drawn once, and the page updates twice a minute instead of every second
 
 ### Fasting Schedule
 - Sehri end time (Fajr-based, per Quran 2:187) with countdown
@@ -31,10 +48,9 @@
 
 ### Eid & Ramadan Countdown
 - Year-round countdown cycle: **Ramadan → Eid ul-Fitr → Eid ul-Adha → back to Ramadan**
-- Always shows the nearest upcoming Islamic event
+- Shown on the Today page when the nearest one is 30 days away or less; the Calendar page always lists what is coming
 - Special Eid Mubarak greeting with dua (تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ) on Eid day
 - Hijri adjustment aware — respects local moon sighting settings
-- Distinct gradient styles: navy for Ramadan, emerald for Eid countdown, gold for Eid day
 
 ### Daily Ayah & Hadith
 - 259 entries: 152 from the Quran and 107 hadiths, checked against the published collections by number
@@ -42,10 +58,9 @@
 - Arabic text with English and Bengali translations
 - Changes daily and follows the Islamic calendar
 - Fully offline — all data bundled locally, zero API calls
-- Arabian/Mamluk styled card with distinct gradients for Quran vs Hadith
 
 ### Share Prayer Times
-- Share button on the Prayer Times card opens a live preview modal
+- Share button on the sky card opens a live preview modal
 - Renders today's times as a polished **1080×1350 (4:5 portrait) image** with the Falah brand, Gregorian + Hijri date, location, all six prayer times (next prayer highlighted), and the contextual verse of the day
 - Four designed backgrounds to choose from: **Emerald**, **Midnight**, **Golden Hour**, and **Parchment**
 - Delivery via the Web Share API (shares the image file to WhatsApp, Instagram, etc. on mobile) with a PNG **download** fallback, plus a **Copy as text** option
@@ -55,7 +70,6 @@
 - Precise Qibla direction calculation based on your location
 - 8-direction compass (N/NE/E/SE/S/SW/W/NW) with degree labels at 30° intervals
 - Distance to Makkah display
-- Arabian/Mamluk aesthetic with tessellation overlay and arabesque corners
 
 ### Hijri Calendar
 - Accurate Gregorian to Hijri date conversion
@@ -99,7 +113,7 @@
 ### Addresses and Search
 - Every page has its own address (`/qibla`, `/duas/travel`, `/prayer-times/sylhet`); old `#` links still work
 - The 64 districts also have Bangla pages (`/bn/prayer-times/sylhet`), each with the full sehri and iftar table for the coming Ramadan, worked out from the date
-- `npm run build:web` writes a ready HTML page for each address with its own title, description and share image, plus `sitemap.xml` (232 addresses)
+- `npm run build:web` writes a ready HTML page for each address with its own title, description and share image, plus `sitemap.xml` (297 addresses)
 
 ### Notifications & Adhan
 
@@ -140,8 +154,9 @@
 Adhan preview available in settings — play/stop button for the selected sound.
 
 ### Offline PWA Support
-- Installable as a Progressive Web App on any device
+- Installs on computers and phones, see [Desktop App](#desktop-app)
 - Service worker with Workbox precaches app shell (JS, CSS, HTML, fonts)
+- Sky card scenes are kept after the page has settled, only the ones that fit the screen, and not when data saver is on
 - Adhan audio files cached at runtime (CacheFirst, 1-year expiry) for fast initial load
 - Works fully offline — all prayer calculations are client-side
 - Auto-updates when new version is deployed
@@ -153,14 +168,34 @@ Adhan preview available in settings — play/stop button for the selected sound.
 - All UI elements, prayer names, duas, occasion greetings, daily verses, and settings translated
 - Language can be switched from Settings
 
-### Design System (Arabian/Mamluk Theme)
-- **Light mode**: Warm sand base, deep emerald primary, desert gold secondary
-- **Dark mode**: Arabian night palette, glowing gold accents, emerald highlights
-- Fonts: Poppins (English), Noto Sans Bengali, Noto Sans Arabic, Amiri/Scheherazade (decorative)
-- Arabesque tessellation backgrounds, 8-pointed star motifs, horseshoe arch headers
-- Hanging lanterns with swaying animation, mosque skyline silhouettes, gold shimmer sweep
-- Parchment effect cards with arabesque corner ornaments and gold+emerald gradient borders
-- Dark/Light/System theme support
+### Design
+- Light, dark or the same as the device
+- The prayer happening now takes its colours from the sky card
+- Emerald for actions, gold for Hijri dates, a quiet geometric pattern behind the page
+- Fonts, all bundled: Manrope (English), Noto Sans Bengali, Noto Sans Arabic, Amiri and Noto Naskh Arabic
+- Follows the device's reduced motion setting
+
+![Falah at night in dark mode](public/screens/desktop-dark.webp)
+
+---
+
+## Desktop App
+
+Falah installs from the browser as a desktop app (PWA). There is no setup file to download.
+
+| Browser | How to install |
+|---------|----------------|
+| Chrome, Edge, Brave | Open [falah-dev.vercel.app](https://falah-dev.vercel.app) and press **Install the app** in the side menu or in Settings. The install icon in the address bar does the same |
+| Safari (macOS Sonoma or later) | **File → Add to Dock** |
+
+- Opens in its own window, with its own icon in the Start menu, taskbar or Dock
+- Works offline after the first visit
+- Right-click the icon for shortcuts to Qibla, Fasting, Duas and Monthly times (Chrome and Edge)
+- Updates by itself when a new version is out
+- Reminders and adhan play while Falah is open. For reminders when it is closed, use the Android app
+- To remove it, open the window's **⋮** menu and choose **Uninstall Falah**
+
+On a phone, Chrome's **Add to Home screen** and Safari's **Share → Add to Home Screen** work the same way.
 
 ---
 
@@ -275,6 +310,14 @@ npm run build:web   # app, a page per address and the sitemap, used on Vercel
 
 The built files will be in the `dist` directory.
 
+### Redraw the Sky Card Scenes
+
+```bash
+npm run gen:scenes
+```
+
+The scenes are drawn by code in `scripts/scenes/`. This writes them to `src/assets/scenes/`, with their sky colours in `src/redesign/skies.json`. The output is part of the repo, so run it only after changing a scene.
+
 ### Build Android APK Locally
 
 ```bash
@@ -343,8 +386,10 @@ The "Download APK" badge at the top points to `releases/latest/download/islamic-
 
 ```
 src/
-  components/       UI components (prayer, fasting, qibla, dua, calendar, common, layout)
-  hooks/            React hooks (useLocation, useTheme, useNotifications, useHijriDate, useLanguage)
+  redesign/         App shell, routing, the sky card and one file per page in screens/
+  assets/scenes/    Sky card scenes, made by npm run gen:scenes
+  components/       Shared parts (share window, location picker and others)
+  hooks/            React hooks (useLocation, useTheme, useNotifications, useHijriDate, useInstall)
   i18n/             Internationalization (en, bn, ar translations & useTranslation hook)
   services/         Business logic (prayerService, hijriService, notificationService, platformService)
   store/            Zustand state management (persisted settings)
@@ -354,7 +399,11 @@ src/
   lib/              Shared utilities (cn class merger)
 public/
   audio/adhan/      Offline adhan MP3 files (~11MB)
-  icons/            PWA icons (192x192, 512x512)
+  og/               Share images, one per page
+  screens/          Screenshots shown when installing, also used here
+  pwa-*.png         App icons
+scripts/            Scenes, icons, offline locations and the page per address build
+docs/readme/        Pictures for this page
 android/            Capacitor Android project
 .github/workflows/  CI/CD for APK builds
 ```
@@ -362,8 +411,8 @@ android/            Capacitor Android project
 ## Usage
 
 1. **Set Location**: On first visit, the app will prompt you to share your location. This is required for accurate prayer times and Qibla direction.
-2. **View Prayer Times**: The main screen shows today's prayer times with countdown to the next prayer, daily inspiration verse, and Eid/Ramadan countdown.
-3. **Share Prayer Times**: Tap the share button on the prayer card to open the preview, pick a background, then share the image via WhatsApp/Instagram, download the PNG, or copy as text.
+2. **View Prayer Times**: The main screen shows today's prayer times with the time left until the next one, fasting, tonight, the Qibla, the times to avoid prayer and the verse of the day.
+3. **Share Prayer Times**: Tap Share on the sky card to open the preview, pick a background, then share the image via WhatsApp/Instagram, download the PNG, or copy as text.
 4. **Fasting Times**: Navigate to the Fasting tab to see Sehri and Iftar times with countdown and White Days tracker.
 5. **Qibla Direction**: Use the Qibla tab to find the direction to Makkah. For best results, hold your device flat.
 6. **Hijri Calendar**: View the full Hijri calendar with occasion highlighting in the Hijri Calendar tab.
