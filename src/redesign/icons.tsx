@@ -31,6 +31,7 @@ const PATHS = {
   play: <path d="M7 4v16l13-8z" />,
   stop: <rect width="12" height="12" x="6" y="6" rx="1" />,
   share: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></>,
+  install: <><rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8M12 17v4M12 6.5v6M9 10l3 3 3-3" /></>,
   refresh: <><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></>,
 } as const;
 

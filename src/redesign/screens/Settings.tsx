@@ -3,6 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { LocationPicker } from '../../components/LocationPicker';
 import { useStore, type PrayerAlertKey, type BackdropStyle } from '../../store/useStore';
 import { isNativePlatform } from '../../services/platformService';
+import { useInstall } from '../../hooks/useInstall';
 import { useLocation } from '../../hooks/useLocation';
 import { CALCULATION_METHODS } from '../../services/prayerService';
 import { REGULAR_ADHAN_SOUNDS, FAJR_ADHAN_SOUNDS } from '../../services/notificationService';
@@ -27,6 +28,7 @@ export function SettingsScreen() {
   const s = useStore();
   const bd = s.backdrop;
   const loc = useLocation();
+  const install = useInstall();
   const day = usePrayerDay(new Date());
   const fmt = useFormatTime();
   const names = usePrayerNames();
@@ -155,6 +157,7 @@ export function SettingsScreen() {
               <div className="lt"><b>{t('settings.language')}</b></div>
               <Segmented label={t('settings.language')} value={s.language} onChange={(v) => s.setLanguage(v as Language)} options={LANGUAGE_OPTIONS.map((l) => ({ value: l.id, label: l.nativeLabel }))} />
             </div>
+            {install && <button type="button" className="fl-row" style={{ width: '100%', textAlign: 'start' }} onClick={install}><Icon name="install" /><div className="lt"><b>{t('ui.today.install')}</b><span>{t('ui.today.installSub')}</span></div><Icon name="chev" className="fl-chev" /></button>}
             <div className="fl-row"><div className="lt"><b>{t('settings.timeFormat24')}</b><span>{t('settings.timeFormat24Desc')}</span></div><Switch label={t('settings.timeFormat24')} checked={s.use24HourFormat} onChange={s.setUse24HourFormat} /></div>
             {!isNativePlatform() && (
               <>

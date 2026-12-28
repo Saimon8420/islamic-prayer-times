@@ -21,6 +21,12 @@ export default defineConfig(({ command }) => ({
         navigateFallbackDenylist: [/\.[a-z0-9]+$/i],
         runtimeCaching: [
           {
+            // Pictures of the sky card: kept as they are shown, so a phone never downloads the desktop ones
+            urlPattern: /\/assets\/[\w-]+\.svg$/,
+            handler: "CacheFirst",
+            options: { cacheName: "scenes", expiration: { maxEntries: 60 } },
+          },
+          {
             // Cache adhan audio files on first play
             urlPattern: /\/audio\/adhan\/.*\.mp3$/,
             handler: "CacheFirst",
@@ -50,9 +56,29 @@ export default defineConfig(({ command }) => ({
         theme_color: "#166534",
         background_color: "#f5f0e8",
         display: "standalone",
-        orientation: "portrait",
+        display_override: ["standalone", "minimal-ui"],
+        // free on a computer or tablet; the Android app sets its own
+        orientation: "any",
+        id: "/",
         scope: "/",
         start_url: "/",
+        launch_handler: { client_mode: "navigate-existing" },
+        categories: ["lifestyle", "utilities"],
+        shortcuts: [
+          { name: "Qibla", url: "/qibla", icons: [{ src: "pwa-192x192.png", sizes: "192x192" }] },
+          { name: "Fasting", url: "/fasting", icons: [{ src: "pwa-192x192.png", sizes: "192x192" }] },
+          { name: "Duas", url: "/duas", icons: [{ src: "pwa-192x192.png", sizes: "192x192" }] },
+          { name: "Monthly times", url: "/monthly-times", icons: [{ src: "pwa-192x192.png", sizes: "192x192" }] },
+        ],
+        // shown by the browser when it asks to install
+        screenshots: [
+          { src: "screens/desktop.webp", sizes: "1440x960", type: "image/webp", form_factor: "wide", label: "Today" },
+          { src: "screens/desktop-dark.webp", sizes: "1440x960", type: "image/webp", form_factor: "wide", label: "Today at night" },
+          { src: "screens/phone-dhuhr.webp", sizes: "780x1688", type: "image/webp", form_factor: "narrow", label: "Today" },
+          { src: "screens/phone-fajr.webp", sizes: "780x1688", type: "image/webp", form_factor: "narrow", label: "Fajr" },
+          { src: "screens/phone-isha.webp", sizes: "780x1688", type: "image/webp", form_factor: "narrow", label: "Isha" },
+          { src: "screens/phone-qibla.webp", sizes: "780x1688", type: "image/webp", form_factor: "narrow", label: "Qibla" },
+        ],
         icons: [
           {
             src: "favicon.svg",

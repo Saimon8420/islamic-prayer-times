@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import { isNativePlatform } from '../services/platformService';
 import { CALCULATION_METHODS } from '../services/prayerService';
+import { useInstall } from '../hooks/useInstall';
 import { useStore } from '../store/useStore';
 import { useTranslation } from '../i18n/useTranslation';
 import { PATH, type Route } from '../lib/routes';
@@ -67,6 +68,7 @@ export function AppShell({ locationPrompt }: { locationPrompt?: ReactNode }) {
   const { route } = page;
   const location = useStore((s) => s.location);
   const method = useStore((s) => s.calculationMethod);
+  const install = useInstall();
   const backdrop = useStore((s) => s.backdrop);
 
   // city pages belong to Explore in the menu
@@ -136,6 +138,7 @@ export function AppShell({ locationPrompt }: { locationPrompt?: ReactNode }) {
               ))}
             </nav>
             <div className="grow" />
+            {install && <button type="button" className="fl-nav fl-install" onClick={install}><Icon name="install" />{t('ui.today.install')}</button>}
             {location && (
               <Link to={PATH.settings} className="fl-loc-card">
                 <b>{location.name}</b>
