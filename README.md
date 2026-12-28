@@ -374,8 +374,8 @@ The project includes a GitHub Actions workflow (`.github/workflows/build-apk.yml
 To trigger a release:
 
 ```bash
-git tag v1.8.0
-git push origin v1.8.0
+git tag v1.9.0
+git push origin v1.9.0
 ```
 
 The "Download APK" badge at the top points to `releases/latest/download/islamic-prayer-times.apk`, so it **always serves the most recent release** — once a new tag's build publishes, the same link delivers the new APK with no edit needed.
