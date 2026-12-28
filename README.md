@@ -40,6 +40,17 @@ The card at the top of the Today page changes with the time of day.
 - Wide and phone versions of every scene, softer daytime scenes for dark mode, and a mirrored layout for Arabic
 - Light on the device: the scenes are small SVG files drawn once, and the page updates twice a minute instead of every second
 
+### Pictures on the Other Pages
+
+![Fasting, Calendar, Duas, Explore and a city page](docs/readme/pages.webp)
+
+- Fasting: dawn and sunset behind the suhoor and iftar times
+- Calendar: a night sky with the moon of the chosen Hijri day, and a picture for each occasion
+- Duas: a picture for each group, and a tasbih whose 33 beads fill as you count
+- Explore: a landmark for each city under the sky it has right now
+- Qibla, monthly times, settings and city pages: small pictures in the same style
+- Still SVG files, loaded only when they come near the screen and kept for offline use
+
 ### Fasting Schedule
 - Sehri end time (Fajr-based, per Quran 2:187) with countdown
 - Iftar time with countdown
@@ -156,6 +167,7 @@ Adhan preview available in settings — play/stop button for the selected sound.
 ### Offline PWA Support
 - Installs on computers and phones, see [Desktop App](#desktop-app)
 - Service worker with Workbox precaches app shell (JS, CSS, HTML, fonts)
+- The small pictures on the other pages are kept for offline use too
 - Sky card scenes are kept after the page has settled, only the ones that fit the screen, and not when data saver is on
 - Adhan audio files cached at runtime (CacheFirst, 1-year expiry) for fast initial load
 - Works fully offline — all prayer calculations are client-side
@@ -310,13 +322,13 @@ npm run build:web   # app, a page per address and the sitemap, used on Vercel
 
 The built files will be in the `dist` directory.
 
-### Redraw the Sky Card Scenes
+### Redraw the Pictures
 
 ```bash
 npm run gen:scenes
 ```
 
-The scenes are drawn by code in `scripts/scenes/`. This writes them to `src/assets/scenes/`, with their sky colours in `src/redesign/skies.json`. The output is part of the repo, so run it only after changing a scene.
+The pictures are drawn by code in `scripts/scenes/`. This writes the sky card scenes to `src/assets/scenes/` with their sky colours in `src/redesign/skies.json`, the small pictures to `src/assets/pics/`, and the city landmarks to `src/redesign/cities.json`. The output is part of the repo, so run it only after changing a drawing.
 
 ### Build Android APK Locally
 
@@ -388,6 +400,7 @@ The "Download APK" badge at the top points to `releases/latest/download/islamic-
 src/
   redesign/         App shell, routing, the sky card and one file per page in screens/
   assets/scenes/    Sky card scenes, made by npm run gen:scenes
+  assets/pics/      Small pictures for the other pages, made by the same command
   components/       Shared parts (share window, location picker and others)
   hooks/            React hooks (useLocation, useTheme, useNotifications, useHijriDate, useInstall)
   i18n/             Internationalization (en, bn, ar translations & useTranslation hook)
