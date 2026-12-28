@@ -72,7 +72,7 @@ function Dial({ qibla }: { qibla: number }) {
             <circle cx="170" cy="170" r="160" fill="var(--raised)" stroke="var(--line)" strokeWidth="2" />
             {TICKS}
             <g transform={`translate(${170 + 150 * Math.cos(qa)} ${170 + 150 * Math.sin(qa)}) rotate(${qibla})`}>
-              <circle r="24" fill="var(--bg)" stroke="var(--line)" />
+              <circle r="24" fill="#fff" stroke="var(--line)" />
               <rect x="-10" y="-10" width="20" height="20" rx="2" fill="#141414" />
               <rect x="-10" y="-5" width="20" height="3.4" fill="#e3a13b" />
             </g>
